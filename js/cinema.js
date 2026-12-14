@@ -146,7 +146,15 @@ function blurSplit(el){if(!el||el.dataset.bs)return;el.dataset.bs=1;const txt=el
 function fitWords(el){if(!el)return;el.style.fontSize='';const ws=el.querySelectorAll('.bw');if(!ws.length)return;const W=el.clientWidth;if(!W)return;
   let m=0;ws.forEach(w=>{m=Math.max(m,w.getBoundingClientRect().width)});if(m>W){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*W/m*.97)+'px'}}
 addEventListener('resize',()=>{document.querySelectorAll('.act-title[data-bs],.tc-t').forEach(fitWords)});document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.act-title[data-bs]').forEach(fitWords));
-function blurIn(){$$('.page.on .act-title').forEach(el=>{blurSplit(el);fitWords(el);el.classList.remove('bin');void el.offsetWidth;el.classList.add('bin')})}
+/* every title is split at once, so a page never shows its title as plain text before the reveal;
+   the reveal waits for the title's own font (at most 1.2 s), sizes the words, then starts */
+document.querySelectorAll('.act-title').forEach(blurSplit);
+const fontFor=el=>document.fonts&&document.fonts.load?Promise.race([document.fonts.load('800 60px Playfair',el.getAttribute('aria-label')||el.textContent),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}):Promise.resolve();
+let revealN=0;
+function blurIn(){const n=++revealN;$$('.page:not(.on) .act-title').forEach(el=>{clearTimeout(el._dn);el.classList.remove('bin','done')});
+  $$('.page.on .act-title').forEach(el=>{blurSplit(el);if(el.classList.contains('bin'))return;el.classList.remove('done');
+    fontFor(el).then(()=>{if(n!==revealN||!el.closest('.page.on'))return;fitWords(el);void el.offsetWidth;el.classList.add('bin');
+      let m=0;el.querySelectorAll('.bch').forEach(c=>{m=Math.max(m,parseFloat(c.style.getPropertyValue('--d'))||0)});clearTimeout(el._dn);el._dn=setTimeout(()=>el.classList.add('done'),(m+1.05)*1000)})})}
 document.addEventListener('cinema:settled',blurIn);
 
 /* ───────────── the reel: real 3D renders as video ───────────── */

@@ -8,8 +8,8 @@ body{background:#030202}
   background:linear-gradient(90deg,rgba(5,3,2,.93) 0,rgba(5,3,2,.84) 36%,rgba(5,3,2,.38) 58%,rgba(5,3,2,0) 76%)}
 body[data-act=home] .shade{opacity:.72}
 body.turning .shade{opacity:0}
-body.turning #main{opacity:0;filter:blur(8px);transform:scale(.97) translateY(-14px)}
-body:not(.turning) #main{transition:opacity .9s ease .1s,filter .9s ease .1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+body.turning #main{opacity:0;transform:scale(.97) translateY(-14px)}
+body:not(.turning) #main{transition:opacity .9s ease .1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
 .vignette{z-index:3}
 
 /* the old painted backdrops give way to the record */
@@ -51,7 +51,7 @@ body:not(.turning) #main{transition:opacity .9s ease .1s,filter .9s ease .1s,tra
 #tcard.on .tc-t .ch{opacity:1;transform:none}
 #tcard.on .tc-line{transform:none}
 #tcard.on .tc-t{animation:sheen 1.6s ease .2s both}
-#tcard.out .tc-t .ch{opacity:0;transform:translateY(-40%) scale(1.06);filter:blur(6px);transition:opacity .5s ease calc(var(--i)*12ms),transform .7s cubic-bezier(.7,0,.84,0) calc(var(--i)*12ms),filter .6s}
+#tcard.out .tc-t .ch{opacity:0;transform:translateY(-40%) scale(1.06);transition:opacity .5s ease calc(var(--i)*12ms),transform .7s cubic-bezier(.7,0,.84,0) calc(var(--i)*12ms)}
 #tcard.out .tc-n,#tcard.out .tc-y{opacity:0;transition:opacity .4s}
 #tcard.out .tc-line{transform:scaleX(0);transition:transform .5s}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
@@ -87,8 +87,8 @@ body.playing .eq b:nth-child(2){animation-delay:-.3s}body.playing .eq b:nth-chil
 .btn.play{gap:12px}
 
 /* ─── reveals: everything rises out of the dark ─── */
-.rv{opacity:0;transform:translate3d(0,64px,0);filter:blur(8px);
-  transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1),filter 1s ease}
+.rv{opacity:0;transform:translate3d(0,64px,0);
+  transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none;filter:none}
 .rv.sw{opacity:1;transform:none;filter:none}
 .sw .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin-bottom:-.12em}
@@ -121,11 +121,15 @@ body.intro-on .cring{opacity:0}
 /* magnetic buttons move every frame, so only colours transition */
 .btn,.snd,#nav a,.mono,.menu-btn,.chips button{transition-property:background,background-color,color,border-color,letter-spacing,box-shadow,opacity;will-change:transform}
 /* big titles: every letter comes out of a blur, in random order */
-.act-title .bch{display:inline-block;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(14px);transform:translateY(.18em) scale(1.08)}
-.act-title.bin .bch{opacity:1;filter:blur(0);transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--d),filter .9s cubic-bezier(.16,1,.3,1) var(--d),transform 1.1s cubic-bezier(.16,1,.3,1) var(--d)}
+/* only opacity and transform move, so the reveal stays on the GPU; the soft shadow comes in once, after the letters land */
+.act-title{filter:none}.act-title.done{filter:drop-shadow(0 10px 30px #000);animation:tshd .7s ease-out}
+@keyframes tshd{from{filter:drop-shadow(0 10px 30px #0000)}to{filter:drop-shadow(0 10px 30px #000)}}
+html.js .act-title:not([data-bs]){visibility:hidden}
+.act-title .bch{display:inline-block;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translate3d(0,.24em,0) scale(1.06);backface-visibility:hidden}
+.act-title.bin .bch{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1) var(--d),transform 1s cubic-bezier(.16,1,.3,1) var(--d)}
 .page.on .act-title{animation:none}
 .act-title{background-attachment:scroll}
-@media (prefers-reduced-motion:reduce){.act-title .bch{opacity:1!important;filter:none!important;transform:none!important}.cring{display:none}}
+@media (prefers-reduced-motion:reduce){.act-title .bch{opacity:1!important;filter:none!important;transform:none!important}.act-title{filter:drop-shadow(0 10px 30px #000)!important}.cring{display:none}}
 
 /* ─── glass controls, after the reference: clean pills with a frosted edge ─── */
 .btn,.snd,.chips button{border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);

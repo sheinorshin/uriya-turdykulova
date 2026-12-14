@@ -227,7 +227,7 @@ body.ready .ln:last-child .gold{transition-delay:.18s}
 .page.on .act-n,.page.on .act-title,.page.on .act-sub{animation:rise 1.2s var(--ease) both}
 .page.on .act-title{animation-delay:.12s}.page.on .act-sub{animation-delay:.26s}
 .page.on .act-gramo{animation:gramIn 1.6s var(--ease) .2s both}
-@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes gramIn{from{opacity:0;transform:translateX(60px) rotate(6deg) scale(.9)}to{opacity:1;transform:none}}
 
 /* ── ARTICLE ── */

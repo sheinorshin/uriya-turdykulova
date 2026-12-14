@@ -2,7 +2,8 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<script>/* the opening film is fetched whole, so it never stops to buffer; it waits for the page's own scripts,
+<script>document.documentElement.classList.add("js");
+/* the opening film is fetched whole, so it never stops to buffer; it waits for the page's own scripts,
    it is skipped on a data-saving or very slow line, and it can be cancelled when the drawn stage takes over */
 (function(){var c=navigator.connection||{},slow=c.saveData||/2g$/.test(c.effectiveType||''),ac=window.AbortController?new AbortController():null;
 window.__introStop=function(){window.__introOff=true;if(ac)ac.abort()};
@@ -10,6 +11,12 @@ if(slow){window.__introOff=true;window.__intro=Promise.resolve(null);return}
 var start;window.__intro=new Promise(function(r){start=r}).then(function(){return fetch("video/intro.mp4",{priority:"low",signal:ac?ac.signal:undefined})}).then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(b){return URL.createObjectURL(b)}).catch(function(){return null});
 /* it starts once the page's scripts have arrived, so a slow line never holds them back */
 document.addEventListener("DOMContentLoaded",start)})();</script>
+<link rel="preload" href="fonts/Playfair-italic-300-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Playfair-italic-300-900-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PTSerif-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PTSerif-normal-400-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Oswald-normal-300-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Oswald-normal-300-700-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="js/deck.js" as="script" fetchpriority="high">
 <link rel="preload" href="js/cinema.js" as="script" fetchpriority="high">
 <link rel="preload" href="js/app.js" as="script" fetchpriority="high">
