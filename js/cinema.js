@@ -162,31 +162,52 @@ const Reel={ok:false,cur:null,vids:[],top:0,dim:null,
   /* warm the cache with every clip once the page is idle */
   prefetch(){const all=[];deck.ORDER.forEach(k=>['loop','in','out'].forEach(c=>all.push(this.url(c,k))));
     (function next(){const u=all.shift();if(!u)return;fetch(u).then(r=>r.blob()).catch(()=>{}).then(()=>setTimeout(next,80))})()},
-  /* play a clip on the hidden element; when its first frame is up, it takes the front */
-  play(src,loop){
+  /* play a clip on the hidden element; when its first frame is up, it takes the front.
+     Every call first clears what an earlier, unfinished call left on that element, so a late
+     'loadeddata' or 'playing' can never start an old clip again. A clip that never sends 'ended'
+     still finishes on a timer, so a page change can never hang. */
+  play(src,loop,next){
     const a=this.vids[this.top],b=this.vids[1-this.top];
+    if(b._off)b._off();
     return new Promise(res=>{
-      const go_=()=>{b.currentTime=0;b.loop=!!loop;const p=b.play();(p&&p.catch)&&p.catch(()=>{});
-        const show=()=>{b.style.zIndex=2;a.style.zIndex=1;b.classList.add('on');this.top=1-this.top;
-          /* a short cross-dissolve hides any step between the camera's poses */
-          setTimeout(()=>{if(this.vids[this.top]===b){a.classList.remove('on');a.pause()}},320);
-          if(loop)res();else b.addEventListener('ended',()=>res(),{once:true})};
-        if(b.readyState>=3)requestAnimationFrame(show);else b.addEventListener('playing',show,{once:true})};
+      const L=[];let shown=false,started=false,timer=0;
+      const on=(ev,f)=>{b.addEventListener(ev,f);L.push([ev,f])};
+      const off=()=>{L.forEach(([e,f])=>b.removeEventListener(e,f));L.length=0;clearTimeout(timer);if(b._off===off)b._off=null;res()};
+      b._off=off;
+      const show=()=>{if(shown)return;shown=true;
+        b.style.zIndex=2;a.style.zIndex=1;b.classList.add('on');this.top=1-this.top;
+        /* a short cross-dissolve hides any step between the camera's poses; then the old element
+           is paused and, if we know what comes next, starts loading it */
+        setTimeout(()=>{if(this.vids[this.top]!==b)return;a.classList.remove('on');a.pause();
+          if(next&&a.getAttribute('src')!==next){a._off&&a._off();a.src=next;a.load()}},320);
+        if(loop)off();
+        else timer=setTimeout(off,((isFinite(b.duration)&&b.duration)||2)*1000/Math.max(.25,b.playbackRate||1)+1500)};
+      const go_=()=>{if(started)return;started=true;
+        b.currentTime=0;b.loop=!!loop;b.playbackRate=1;const p=b.play();(p&&p.catch)&&p.catch(()=>{});
+        if(b.readyState>=3)requestAnimationFrame(show);else on('playing',show)};
+      if(!loop)on('ended',off);
+      on('error',off);
       if(b.getAttribute('src')===src&&b.readyState>=2)go_();
-      else{b.addEventListener('loadeddata',go_,{once:true});b.src=src;b.load()}
+      else{on('loadeddata',go_);b.src=src;b.load()}
     })
   },
-  loop(k){this.cur=k;return this.play(this.url('loop',k),true)},
+  /* one chain of clips at a time: a newer chain makes an older one stop at its next step */
+  chain:0,
+  loop(k,c){if(c===undefined)this.chain++;this.cur=k;return this.play(this.url('loop',k),true)},
   async swap(from,to,mid){
-    const o=this.play(this.url('out',from),false);
-    setTimeout(()=>{const b=this.vids[1-this.top];b.src=this.url('in',to);b.load()},450);
-    await o;mid&&mid();
-    const i=this.play(this.url('in',to),false);
-    await i;this.cur=to;
+    const c=++this.chain;
+    await this.play(this.url('out',from),false,this.url('in',to));
+    if(c!==this.chain)return;
+    mid&&mid();
+    await this.play(this.url('in',to),false,this.url('loop',to));
+    if(c!==this.chain)return;
+    this.cur=to;
     /* the in clip ends one frame before loop frame 0 */
-    await this.loop(to);
+    await this.loop(to,c);
   },
-  async land(k){await this.play(this.url('in',k),false);await this.loop(k)},
+  async land(k){const c=++this.chain;
+    await this.play(this.url('in',k),false,this.url('loop',k));
+    if(c!==this.chain)return;await this.loop(k,c)},
   tick(){if(!this.ok)return;const v=this.vids[this.top];if(v&&v.loop){const r=clamp(S.rpm/78,1,2.6);if(Math.abs(v.playbackRate-r)>.04)v.playbackRate=r}
     if(this.dim)this.dim.style.opacity=S.dim.toFixed(3)}
 };
@@ -226,8 +247,9 @@ async function dropIn(key,ms){
   FX.hit();S.burst=0;pulse('shake',.7,0,420);T.rpm=78;
   await tw(S.a,{dz:9},120,E.out3);await tw(S.a,{dz:0},200,t=>t*t);
 }
+let want=null;
 async function goReel(next,swap){
-  busy=true;document.body.classList.add('turning');
+  busy=true;want=null;document.body.classList.add('turning');
   FX.lift();T.rpm=78;
   setTimeout(()=>{FX.swish();showCard(next)},520);
   const from=Reel.cur||act;
@@ -237,9 +259,11 @@ async function goReel(next,swap){
   clearTimeout(landAt);
   document.body.classList.remove('turning');busy=false;
   reveal();
+  /* a page picked while the record was turning plays after this one, once */
+  if(want){const w=want;want=null;if(w.next!==act)goReel(w.next,w.swap);else w.swap()}
 }
 async function go(next,swap){
-  if(Reel.ok&&!RM){if(busy){swap();setAct(next,true);return}return goReel(next,swap)}
+  if(Reel.ok&&!RM){if(busy){want={next,swap};return}return goReel(next,swap)}
   if(RM||!built){swap();setAct(next,true);S.cur=next;return}
   if(busy){swap();setAct(next,true);S.cur=next;return}
   busy=true;document.body.classList.add('turning');
@@ -272,11 +296,13 @@ function setAct(a,instant){
 function reveal(){document.dispatchEvent(new CustomEvent('cinema:settled',{detail:{act}}))}
 
 /* ───────────── the end of the opening: from the label to the whole deck ───────────── */
+let landed=false;
 function land(){
+  if(landed)return;
   if(!reelReady&&!built&&!Reel.ok){pendingLand=true;return}
-  if(Reel.ok){if(RM){Reel.loop(act);reveal();return}Reel.land(act).then(reveal);setTimeout(()=>FX.drop(),1150);return}
+  if(Reel.ok){landed=true;if(RM){Reel.loop(act);reveal();return}Reel.land(act).then(reveal);setTimeout(()=>FX.drop(),1150);return}
   if(!built){pending=true;return}
-  S.cur=act;
+  landed=true;S.cur=act;
   if(RM){aim(base);T.armA=deck.trackAngle(act,0);T.lift=0;T.cue=0;snap();return}
   /* the opening ends on an empty mat; her disk flies in and the needle drops */
   aim(base,{scrollAz:-12,close:0});T.s=base.s*.9;T.lift=1;T.armA=deck.G.rest.a;T.dim=0;snap();

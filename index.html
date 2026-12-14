@@ -44,7 +44,7 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
     <div class="i-tv">
       <div class="tv-body">
         <div class="tv-screen">
-          <img class="tv-choir" src="img/choir.webp" alt="">
+          <img class="tv-choir" data-src="img/choir.webp" alt="">
           <div class="tv-title"><span>ҮРИЯ</span><span>ТҰРДЫҚҰЛОВА</span><em>1910 — 1992</em></div>
           <i class="tv-scan"></i><i class="tv-static"></i><i class="tv-glass"></i>
         </div>
@@ -53,7 +53,7 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
       <div class="tv-legs"><i></i><i></i></div>
       <p class="tv-cap">Хор · мұрағаттық кадр</p>
     </div>
-    <div class="i-montage"><img src="img/semero-smelyh.webp" alt=""><img src="img/leningrad-1937.webp" alt=""><img src="img/carmen-fan.webp" alt=""><img src="img/kamka-1943.webp" alt=""><img src="img/front-1942.webp" alt=""><img src="img/troupe-1930s.webp" alt=""><img src="img/tana-1953.webp" alt=""><img src="img/akzhunis.webp" alt=""><img src="img/zhalbyr-1945.webp" alt=""><img src="img/kyz-zhibek-1968.webp" alt=""><img src="img/certificate-1939-1975.webp" alt=""><img src="img/portrait-medals.webp" alt=""></div>
+    <div class="i-montage"><img data-src="img/semero-smelyh.webp" alt=""><img data-src="img/leningrad-1937.webp" alt=""><img data-src="img/carmen-fan.webp" alt=""><img data-src="img/kamka-1943.webp" alt=""><img data-src="img/front-1942.webp" alt=""><img data-src="img/troupe-1930s.webp" alt=""><img data-src="img/tana-1953.webp" alt=""><img data-src="img/akzhunis.webp" alt=""><img data-src="img/zhalbyr-1945.webp" alt=""><img data-src="img/kyz-zhibek-1968.webp" alt=""><img data-src="img/certificate-1939-1975.webp" alt=""><img data-src="img/portrait-medals.webp" alt=""></div>
     <div class="i-slam"><b>ҮРИЯ</b><i></i></div>
     <div class="curtain cl"></div><div class="curtain cr"></div>
     <div class="valance"></div>
@@ -131,11 +131,11 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
     <div class="wrap">
       <header class="prog-h rv"><p class="eyebrow">Бағдарлама</p><h2>Бес перде</h2><p>Әр перде — әншінің өміріндегі бір кезең және оған сәйкес дереккөздер.</p></header>
       <div class="acts">
-        <a href="#/omir" class="act-card rv" style="--i:0"><img src="img/semero-smelyh.webp" alt=""><span class="n">I</span><b>Өмір жолы</b><small>1910–1950 · Қапланбектен Мәскеуге, Мәскеуден Алматы сахнасына</small></a>
-        <a href="#/sakhna" class="act-card rv" style="--i:1"><img src="img/carmen-fan.webp" alt=""><span class="n">II</span><b>Сахна</b><small>Кармен, Қамқа, Ақжүніс, Тана · рөлдер мен репертуар</small></a>
-        <a href="#/maidan" class="act-card rv" style="--i:2"><img src="img/front-1942.webp" alt=""><span class="n">III</span><b>Майдан мен замандастар</b><small>1942 жылғы концерттік бригада · қазақ сахнасының алғашқы буыны</small></a>
-        <a href="#/oralu" class="act-card rv" style="--i:3"><img src="img/certificate-1939-1975.webp" alt=""><span class="n">IV</span><b>Үнсіз жылдар</b><small>1950 · Қарағанды · филармония · 1975 жылғы оралу</small></a>
-        <a href="#/muragat" class="act-card rv" style="--i:4"><img src="img/afisha-1941.webp" alt=""><span class="n">V</span><b>Мұрағат</b><small>Бейне, дыбыс, 250-ден астам сурет пен құжат, дереккөздер</small></a>
+        <a href="#/omir" class="act-card rv" style="--i:0"><img loading="lazy" decoding="async" src="img/semero-smelyh.webp" alt=""><span class="n">I</span><b>Өмір жолы</b><small>1910–1950 · Қапланбектен Мәскеуге, Мәскеуден Алматы сахнасына</small></a>
+        <a href="#/sakhna" class="act-card rv" style="--i:1"><img loading="lazy" decoding="async" src="img/carmen-fan.webp" alt=""><span class="n">II</span><b>Сахна</b><small>Кармен, Қамқа, Ақжүніс, Тана · рөлдер мен репертуар</small></a>
+        <a href="#/maidan" class="act-card rv" style="--i:2"><img loading="lazy" decoding="async" src="img/front-1942.webp" alt=""><span class="n">III</span><b>Майдан мен замандастар</b><small>1942 жылғы концерттік бригада · қазақ сахнасының алғашқы буыны</small></a>
+        <a href="#/oralu" class="act-card rv" style="--i:3"><img loading="lazy" decoding="async" src="img/certificate-1939-1975.webp" alt=""><span class="n">IV</span><b>Үнсіз жылдар</b><small>1950 · Қарағанды · филармония · 1975 жылғы оралу</small></a>
+        <a href="#/muragat" class="act-card rv" style="--i:4"><img loading="lazy" decoding="async" src="img/afisha-1941.webp" alt=""><span class="n">V</span><b>Мұрағат</b><small>Бейне, дыбыс, 250-ден астам сурет пен құжат, дереккөздер</small></a>
       </div>
     </div>
   </section>
@@ -144,7 +144,7 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
 <!-- ════════════ ACT I ════════════ -->
 <section class="page" id="p-omir" data-act="omir" data-machine="patefon" data-label="ӨМІР ЖОЛЫ · 1910 · 1950 ·" data-next="sakhna">
   <header class="act-h">
-    <div class="act-bg"><img src="img/semero-smelyh.webp" alt=""></div>
+    <div class="act-bg"><img loading="lazy" decoding="async" src="img/semero-smelyh.webp" alt=""></div>
     <div class="act-h-in">
       <div class="act-t">
         <p class="act-n">I перде</p>
@@ -212,13 +212,13 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
       </div>
     </div>
   </div>
-  <a class="next-act" href="#/sakhna"><img src="img/carmen-1948-scene.webp" alt=""><span>Келесі перде</span><b>II · Сахна</b></a>
+  <a class="next-act" href="#/sakhna"><img loading="lazy" decoding="async" src="img/carmen-1948-scene.webp" alt=""><span>Келесі перде</span><b>II · Сахна</b></a>
 </section>
 
 <!-- ════════════ ACT II ════════════ -->
 <section class="page" id="p-sakhna" data-act="sakhna" data-machine="radiola" data-label="САХНА · КАРМЕН · ҚАМҚА · АҚЖҮНІС ·" data-next="maidan">
   <header class="act-h">
-    <div class="act-bg"><img src="img/carmen-1948-scene.webp" alt=""></div>
+    <div class="act-bg"><img loading="lazy" decoding="async" src="img/carmen-1948-scene.webp" alt=""></div>
     <div class="act-h-in">
       <div class="act-t">
         <p class="act-n">II перде</p>
@@ -268,13 +268,13 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
       <p class="note rv">Фото қолтаңбаларында кейбір сәйкессіздіктер бар. Мысалы, Қарлығаш рөліндегі бір сурет «Абай» операсымен, ал екіншісі «Жалбыр» операсымен (1945) байланыстырылған. 1968 жылғы суретте Қамқа рөлі «Қыз Жібек» операсында көрсетілген. Бұл жазулар түпнұсқадағыдай берілді, оларды театр мұрағатымен салыстыру қажет.</p>
     </div>
   </div>
-  <a class="next-act" href="#/maidan"><img src="img/front-szf-1942.webp" alt=""><span>Келесі перде</span><b>III · Майдан мен замандастар</b></a>
+  <a class="next-act" href="#/maidan"><img loading="lazy" decoding="async" src="img/front-szf-1942.webp" alt=""><span>Келесі перде</span><b>III · Майдан мен замандастар</b></a>
 </section>
 
 <!-- ════════════ ACT III ════════════ -->
 <section class="page" id="p-maidan" data-act="maidan" data-machine="front" data-label="МАЙДАН · 1942 · С.-З.Ф. ·" data-next="oralu">
   <header class="act-h">
-    <div class="act-bg"><img src="img/front-szf-1942.webp" alt=""></div>
+    <div class="act-bg"><img loading="lazy" decoding="async" src="img/front-szf-1942.webp" alt=""></div>
     <div class="act-h-in">
       <div class="act-t">
         <p class="act-n">III перде</p>
@@ -305,13 +305,13 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
       <figure class="fig wide rv" data-lb><img src="img/troupe-1930s.webp" alt="1930-жылдардағы труппа" loading="lazy"><figcaption><b>Қазақ сахнасының алғашқы буыны.</b> Шара Жиенқұлова, Құрманбек Жандарбеков, Күләш және Қанабек Байсейітовтер, Ү. Тұрдықұлова, Манарбек Ержанов, Е. Брусиловский. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
     </div>
   </div>
-  <a class="next-act" href="#/oralu"><img src="img/certificate-1939-1975.webp" alt=""><span>Келесі перде</span><b>IV · Үнсіз жылдар</b></a>
+  <a class="next-act" href="#/oralu"><img loading="lazy" decoding="async" src="img/certificate-1939-1975.webp" alt=""><span>Келесі перде</span><b>IV · Үнсіз жылдар</b></a>
 </section>
 
 <!-- ════════════ ACT IV ════════════ -->
 <section class="page" id="p-oralu" data-act="oralu" data-machine="electro" data-label="ОРАЛУ · 1953 · 1975 ·" data-next="muragat">
   <header class="act-h">
-    <div class="act-bg"><img src="img/kamka-role.webp" alt=""></div>
+    <div class="act-bg"><img loading="lazy" decoding="async" src="img/kamka-role.webp" alt=""></div>
     <div class="act-h-in">
       <div class="act-t">
         <p class="act-n">IV перде</p>
@@ -370,13 +370,13 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
       </ol>
     </div>
   </div>
-  <a class="next-act" href="#/muragat"><img src="img/afisha-1941.webp" alt=""><span>Келесі перде</span><b>V · Мұрағат</b></a>
+  <a class="next-act" href="#/muragat"><img loading="lazy" decoding="async" src="img/afisha-1941.webp" alt=""><span>Келесі перде</span><b>V · Мұрағат</b></a>
 </section>
 
 <!-- ════════════ ACT V ════════════ -->
 <section class="page" id="p-muragat" data-act="muragat" data-machine="studio" data-label="МҰРАҒАТ · АЛТЫН ҚОР ·" data-next="home">
   <header class="act-h">
-    <div class="act-bg"><img src="img/afisha-1941.webp" alt=""></div>
+    <div class="act-bg"><img loading="lazy" decoding="async" src="img/afisha-1941.webp" alt=""></div>
     <div class="act-h-in">
       <div class="act-t">
         <p class="act-n">V перде</p>
@@ -420,7 +420,7 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
 <div id="lb" role="dialog" aria-modal="true" aria-label="Сурет" hidden>
   <button class="lb-x" aria-label="Жабу">×</button>
   <button class="lb-p" aria-label="Алдыңғы">‹</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
+  <figure><img loading="lazy" decoding="async" alt=""><figcaption></figcaption></figure>
   <button class="lb-n" aria-label="Келесі">›</button>
 </div>
 <div id="tip" role="tooltip"></div>

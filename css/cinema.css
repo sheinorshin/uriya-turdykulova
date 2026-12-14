@@ -160,3 +160,8 @@ body.reel-on #deck{display:none}
 .s-vt .i-vt{opacity:1;transform:none;filter:none}
 .s-vz .i-vt{opacity:0;transform:scale(1.4);filter:blur(10px);transition:opacity .6s ease,transform .8s ease,filter .6s}
 @media (max-width:700px){.i-film{object-position:50% 50%}}
+
+/* speed: nothing hidden keeps animating or painting */
+#intro:not(.s-tv) .tv-scan::after,#intro:not(.s-chan) .tv-static{animation:none}
+.intro-on .beam,.intro-on main *{animation-play-state:paused!important}
+.intro-on #grain{display:none}

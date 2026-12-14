@@ -190,9 +190,9 @@ function show(act,anchor){
   requestAnimationFrame(()=>{const t=anchor&&document.getElementById(anchor);if(t)t.scrollIntoView({behavior:first?'auto':'smooth'});else scrollTo(0,0)});
 }
 function route(){const {act,anchor}=parse();
-  if(!first&&act===current.act){const t=anchor&&document.getElementById(anchor);t?t.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'});return}
+  if(!first&&act===(current.next||current.act)){const t=anchor&&document.getElementById(anchor);t?t.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'});return}
   if(first){show(act,anchor);Cinema.setAct(act,!document.body.classList.contains('intro-on'));first=false;return}
-  Cinema.go(act,()=>show(act,anchor));}
+  current.next=act;Cinema.go(act,()=>{show(act,anchor);if(current.next===act)current.next=null});}
 function go(act,anchor){location.hash='#/'+act+(anchor?'#'+anchor:'')}
 addEventListener('hashchange',route);
 $('#menuBtn').addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');$('#menuBtn').setAttribute('aria-expanded',o)});
@@ -246,10 +246,14 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
    if(!RM)requestAnimationFrame(loop)})();})();
 /* ───────────── COLD OPEN ───────────── */
 const intro=$('#intro');let timers=[],started=false;
+/* the opening's still pictures wait until the film has arrived, so they never slow it down */
+(function(){const g=window.__intro?Promise.race([window.__intro,new Promise(r=>setTimeout(r,6000))]):Promise.resolve();
+  g.then(()=>$$('#intro img[data-src]').forEach(im=>{im.decoding='async';im.src=im.dataset.src;delete im.dataset.src}))})();
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
 function cls(...c){intro.className=c.join(' ')}
-function finish(){timers.forEach(clearTimeout);timers=[];const v=document.querySelector('.i-film');if(v)v.pause();window.__filmOn=false;document.dispatchEvent(new Event('intro:done'));intro.classList.add('gone');document.body.classList.remove('intro-on');document.body.classList.add('ready');intro.setAttribute('aria-hidden','true');
-  Cinema.land();setTimeout(observe,1400);}
+let finished=false;
+function finish(){if(finished)return;finished=true;timers.forEach(clearTimeout);timers=[];const v=document.querySelector('.i-film');if(v)v.pause();window.__filmOn=false;document.dispatchEvent(new Event('intro:done'));intro.classList.add('gone');document.body.classList.remove('intro-on');document.body.classList.add('ready');intro.setAttribute('aria-hidden','true');
+  Cinema.land();setTimeout(observe,1400);setTimeout(()=>{intro.style.display='none'},1300);}
 function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.init();
   if(RM){finish();return}
   const num=$('#iNum');const L=$$('.i-lines p');
