@@ -334,7 +334,7 @@ function build(){
 aim(PR.home,{scrollAz:-12});T.lift=1;T.armA=deck.G.rest.a;T.rpm=78;snap();
 hookUI();requestAnimationFrame(frame);
 /* the opening film downloads first; the disk clips wait for it, and the rest of them wait for the opening to end */
-const introGate=window.__intro?Promise.race([window.__intro,wait(8000)]):Promise.resolve();
+const introGate=window.__intro?Promise.race([window.__intro,wait(15000)]):Promise.resolve();
 const afterIntro=f=>{if(!document.body.classList.contains('intro-on'))f();else document.addEventListener('intro:done',()=>setTimeout(f,2500),{once:true})};
 introGate.then(()=>Reel.init()).then(ok=>{
   if(ok){reelReady=true;if(pendingLand){pendingLand=false;land()}else if(!document.body.classList.contains('intro-on'))Reel.loop(act);

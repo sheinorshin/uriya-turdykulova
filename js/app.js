@@ -247,7 +247,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
 /* ───────────── COLD OPEN ───────────── */
 const intro=$('#intro');let timers=[],started=false;
 /* the opening's still pictures wait until the film has arrived, so they never slow it down */
-(function(){const g=window.__intro?Promise.race([window.__intro,new Promise(r=>setTimeout(r,6000))]):Promise.resolve();
+(function(){const g=window.__intro?Promise.race([window.__intro,new Promise(r=>setTimeout(r,15000))]):Promise.resolve();
   g.then(()=>$$('#intro img[data-src]').forEach(im=>{im.decoding='async';im.src=im.dataset.src;delete im.dataset.src}))})();
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
 function cls(...c){intro.className=c.join(' ')}
@@ -290,7 +290,7 @@ function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.ini
     /* wait for the whole film to arrive; on a very slow line fall back to the drawn stage */
     let done=false;const go=ok=>{if(done)return;done=true;if(ok)filmPath(0);else{window.__introStop&&window.__introStop();domPath(0)}};
     const poll=setInterval(()=>{if(film()){clearInterval(poll);go(true)}},100);timers.push(poll);
-    setTimeout(()=>{clearInterval(poll);go(film())},5600)});
+    setTimeout(()=>{clearInterval(poll);go(film())},12600)});
 }
 $('#iGo').addEventListener('click',()=>runIntro(true));
 $('#iSkip').addEventListener('click',()=>{started=true;finish()});
