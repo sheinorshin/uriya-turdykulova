@@ -261,7 +261,7 @@ function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.ini
   const F=$('.i-film');let blobOk=false;
   /* the film plays only from the copy already held in memory */
   const film=()=>blobOk&&!!F&&!F.error&&F.readyState>=4;
-  if(F){const use=u=>{F.src=u;F.load();F.addEventListener('canplaythrough',()=>{blobOk=true},{once:true})};
+  if(F){const use=u=>{if(window.__introOff)return;F.src=u;F.load();F.addEventListener('canplaythrough',()=>{blobOk=true},{once:true})};
     /* if the page may not fetch, the browser streams the file the usual way */
     (window.__intro||Promise.resolve(null)).then(u=>use(u||'video/intro.mp4'))}
   function montage(m0,keep){const M=$$('.i-montage img');
@@ -288,7 +288,7 @@ function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.ini
     montage(t0+500+4*1750+7000,[])}
   at(2400,()=>{if(film())return filmPath(0);
     /* wait for the whole film to arrive; on a very slow line fall back to the drawn stage */
-    let done=false;const go=ok=>{if(done)return;done=true;ok?filmPath(0):domPath(0)};
+    let done=false;const go=ok=>{if(done)return;done=true;if(ok)filmPath(0);else{window.__introStop&&window.__introStop();domPath(0)}};
     const poll=setInterval(()=>{if(film()){clearInterval(poll);go(true)}},100);timers.push(poll);
     setTimeout(()=>{clearInterval(poll);go(film())},5600)});
 }

@@ -2,8 +2,17 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<script>/* the opening film is fetched whole before anything else, so it never stops to buffer */
-window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>null);</script>
+<script>/* the opening film is fetched whole, so it never stops to buffer; it waits for the page's own scripts,
+   it is skipped on a data-saving or very slow line, and it can be cancelled when the drawn stage takes over */
+(function(){var c=navigator.connection||{},slow=c.saveData||/2g$/.test(c.effectiveType||''),ac=window.AbortController?new AbortController():null;
+window.__introStop=function(){window.__introOff=true;if(ac)ac.abort()};
+if(slow){window.__introOff=true;window.__intro=Promise.resolve(null);return}
+var start;window.__intro=new Promise(function(r){start=r}).then(function(){return fetch("video/intro.mp4",{priority:"low",signal:ac?ac.signal:undefined})}).then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(b){return URL.createObjectURL(b)}).catch(function(){return null});
+/* it starts once the page's scripts have arrived, so a slow line never holds them back */
+document.addEventListener("DOMContentLoaded",start)})();</script>
+<link rel="preload" href="js/deck.js" as="script" fetchpriority="high">
+<link rel="preload" href="js/cinema.js" as="script" fetchpriority="high">
+<link rel="preload" href="js/app.js" as="script" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Үрия Тұрдықұлова (1910–1992) · Қазақтың алғашқы кәсіби опера әншісі</title>
 <meta name="description" content="Үрия (Ұлбосын) Тұрдықұлова — қазақтың алғашқы кәсіби опера әншісі, Мәскеу консерваториясында оқыған алғашқы қазақ әйелі. Мұрағат құжаттары мен фотосуреттерге негізделген ғылыми-зерттеу жобасы.">
@@ -425,8 +434,8 @@ window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).
 </div>
 <div id="tip" role="tooltip"></div>
 
-<script src="js/deck.js"></script>
-<script src="js/cinema.js"></script>
-<script src="js/app.js"></script>
+<script src="js/deck.js" defer></script>
+<script src="js/cinema.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
