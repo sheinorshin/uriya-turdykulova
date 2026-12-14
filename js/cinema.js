@@ -138,10 +138,15 @@ function ringTick(dt){if(!ring)return;const k=1-Math.pow(.85,dt*60);rx+=(px_-rx)
   ring.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0) scale(${rs.toFixed(3)})`}
 function hookUI(){$$('.btn,.snd,#nav a,.mono,.menu-btn,.chips button').forEach(magnet)}
 /* blur reveal: every letter of a big title comes out of a blur, in a random order */
-function blurSplit(el){if(!el||el.dataset.bs)return;el.dataset.bs=1;const txt=el.textContent;el.setAttribute('aria-label',txt);el.textContent='';
-  const ch=[...txt],ord=ch.map((_,i)=>i).sort(()=>Math.random()-.5);
-  ch.forEach((c,i)=>{const s=document.createElement('span');s.className='bch';s.setAttribute('aria-hidden','true');s.textContent=c===' '?'\u00a0':c;s.style.setProperty('--d',(ord[i]*.045).toFixed(3)+'s');el.appendChild(s)})}
-function blurIn(){$$('.page.on .act-title').forEach(el=>{blurSplit(el);el.classList.remove('bin');void el.offsetWidth;el.classList.add('bin')})}
+function blurSplit(el){if(!el||el.dataset.bs)return;el.dataset.bs=1;const txt=el.textContent.trim();el.setAttribute('aria-label',txt);el.textContent='';
+  const n=[...txt.replace(/\s+/g,'')].length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);let i=0;
+  txt.split(/\s+/).forEach((w,k)=>{if(k)el.appendChild(document.createTextNode(' '));const b=document.createElement('span');b.className='bw';b.setAttribute('aria-hidden','true');
+    [...w].forEach(c=>{const s=document.createElement('span');s.className='bch';s.textContent=c;s.style.setProperty('--d',(ord[i++]*.045).toFixed(3)+'s');b.appendChild(s)});el.appendChild(b)});fitWords(el)}
+/* a title wraps only between whole words; if its longest word is wider than the column, the font shrinks until it fits */
+function fitWords(el){if(!el)return;el.style.fontSize='';const ws=el.querySelectorAll('.bw');if(!ws.length)return;const W=el.clientWidth;if(!W)return;
+  let m=0;ws.forEach(w=>{m=Math.max(m,w.getBoundingClientRect().width)});if(m>W){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*W/m*.97)+'px'}}
+addEventListener('resize',()=>{document.querySelectorAll('.act-title[data-bs],.tc-t').forEach(fitWords)});document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.act-title[data-bs]').forEach(fitWords));
+function blurIn(){$$('.page.on .act-title').forEach(el=>{blurSplit(el);fitWords(el);el.classList.remove('bin');void el.offsetWidth;el.classList.add('bin')})}
 document.addEventListener('cinema:settled',blurIn);
 
 /* ───────────── the reel: real 3D renders as video ───────────── */
@@ -214,7 +219,7 @@ const Reel={ok:false,cur:null,vids:[],top:0,dim:null,
 
 /* ───────────── title card ───────────── */
 const card=$('#tcard');
-function split(el,txt){el.innerHTML='';[...txt].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i);s.textContent=ch===' '?' ':ch;el.appendChild(s)})}
+function split(el,txt){el.innerHTML='';let i=0;txt.trim().split(/\s+/).forEach((w,k)=>{if(k)el.appendChild(document.createTextNode(' '));const b=document.createElement('span');b.className='bw';[...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=ch;b.appendChild(s)});el.appendChild(b)});fitWords(el)}
 function showCard(a){
   $('.tc-n',card).textContent=ACTS[a][0];split($('.tc-t',card),ACTS[a][1]);$('.tc-y',card).textContent=YEARS[a];
   card.classList.remove('out');card.classList.add('on');

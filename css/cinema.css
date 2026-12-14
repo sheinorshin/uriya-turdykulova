@@ -165,3 +165,32 @@ body.reel-on #deck{display:none}
 #intro:not(.s-tv) .tv-scan::after,#intro:not(.s-chan) .tv-static{animation:none}
 .intro-on .beam,.intro-on main *{animation-play-state:paused!important}
 .intro-on #grain{display:none}
+
+/* channel change at the end of the opening film: the TV screen in the film's last frame, matched to object-fit:cover */
+.i-frame{position:absolute;left:0;top:0;width:1152px;height:648px;transform-origin:0 0;z-index:2;pointer-events:none}
+.i-frame.fit{-webkit-mask:linear-gradient(#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(#0000,#000 8%,#000 92%,#0000)}
+.i-chan{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;font-size:12.7px}
+.s-zap .i-chan,.s-pic .i-chan{display:block}
+.ch-scr{position:absolute;left:513.5px;top:197.5px;width:237px;height:177px;border-radius:21px/20px;overflow:hidden;background:#0d0e10;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(#fff,#000);clip-path:inset(0 round 21px 20px)}
+.ch-scr img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;opacity:0;filter:sepia(.12) contrast(1.06) brightness(.96)}
+.ch-noise{position:absolute;inset:0;background:url(../img/noise.webp) 0 0/5em 5em;opacity:0;mix-blend-mode:screen;animation:chn .12s steps(4) infinite}
+@keyframes chn{0%{background-position:0 0}25%{background-position:-2.3em 1.3em}50%{background-position:1em -3em}75%{background-position:-3.7em -.7em}100%{background-position:0 0}}
+.ch-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 1px,transparent 1px 3px)}
+.ch-roll{position:absolute;left:0;right:0;height:22%;top:-25%;background:linear-gradient(transparent,rgba(255,255,255,.07),transparent)}
+.ch-glass{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 34% 22%,rgba(255,255,255,.13),transparent 42%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.6) 100%)}
+.ch-num{position:absolute;right:7%;top:6%;font:700 1.5em/1 "Courier New",monospace;color:#cfe9cf;text-shadow:0 0 .4em #7d7;opacity:0}
+.s-zap .ch-noise{opacity:1}.s-zap .ch-num{opacity:1}
+.s-pic .ch-noise{opacity:.1;transition:opacity 1.4s}
+.s-pic .ch-num{animation:chnum 2.2s forwards}
+@keyframes chnum{0%,70%{opacity:1}100%{opacity:0}}
+.s-pic .ch-scr img{opacity:1;animation:vroll 1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes vroll{0%{transform:translateY(-70%);filter:brightness(2.2) contrast(.5)}45%{transform:translateY(10%)}72%{transform:translateY(-3%)}100%{transform:none}}
+.s-pic .ch-roll{animation:chroll 2.8s linear infinite}
+@keyframes chroll{to{top:105%}}
+/* the camera leans in toward the set while the photo holds */
+#intro:not(.s-zap):not(.s-pic) .ch-noise{animation:none}
+
+/* titles: words never split; letters keep the gold */
+.act-title,.tc-t{word-break:normal;overflow-wrap:normal;hyphens:none}
+.act-title .bw,.tc-t .bw{display:inline-block;white-space:nowrap}
+.act-title .bch{background:linear-gradient(100deg,#fff8e6,#e9d6a6 40%,#fff 55%,#cdb37a);-webkit-background-clip:text;background-clip:text}

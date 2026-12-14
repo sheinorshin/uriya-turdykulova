@@ -87,19 +87,31 @@ const VIDEOS=[
  ['1Xp11LyFYNqoANi5s19idr5_loOPSVS8X','Бейнежазба','MP4']
 ];
 const AUDIOS=[
- ['13O8tVLg_S-DidgAXWt4KaqFGuCp-awtm','«Үрия»','толық жинақ · MP3'],
- ['1SLaRP99LJL-j_on0Vsd2P0FHqVFnivCs','Жазба 1','көшірме'],
- ['1ivnsq3od9_AKbxLsOx03bNJK0Bi7cN0O','Жазба 2','көшірме'],
- ['1FmH1ZP21kmTp8v7UhDlhjcyUM-G6yDQY','Жазба 3','көшірме'],
- ['14tmSqmub-IQuyB2VJtDibKy4S1mi-ON3','Жазба 4','көшірме'],
- ['1x1tMm0DMyHu9SvfkoFrfOvzK3o1PCBkf','Жазба 5','көшірме']
+ ['1SLaRP99LJL-j_on0Vsd2P0FHqVFnivCs','Жазба 1','0:33 · көшірме','audio/rec/zhazba-1.mp3'],
+ ['1ivnsq3od9_AKbxLsOx03bNJK0Bi7cN0O','Жазба 2','0:28 · көшірме','audio/rec/zhazba-2.mp3'],
+ ['1FmH1ZP21kmTp8v7UhDlhjcyUM-G6yDQY','Жазба 3','0:44 · көшірме','audio/rec/zhazba-3.mp3'],
+ ['14tmSqmub-IQuyB2VJtDibKy4S1mi-ON3','Жазба 4','2:57 · көшірме','audio/rec/zhazba-4.mp3'],
+ ['1x1tMm0DMyHu9SvfkoFrfOvzK3o1PCBkf','Жазба 5','0:43 · көшірме','audio/rec/zhazba-5.mp3'],
+ ['13O8tVLg_S-DidgAXWt4KaqFGuCp-awtm','«Үрия»','толық жинақ · Google Drive-та ашылады','']
 ];
-const LOCAL=[['portrait-medals','Портрет, «Құрмет белгісі» ордені'],['leningrad-1937','Ленинград, 1937'],['front-1942','Майданда, 1942'],['front-szf-1942','С.-З.Ф., 23.VII.1942'],['troupe-1930s','Қазақ сахнасының алғашқы буыны'],['komsomol-lake','Комсомол көлінің құрылысшылары алдында'],['carmen-1948-scene','«Кармен», 1948'],['kyz-zhibek-1968','«Қыз Жібек», 1968'],['karlygash-abai','Қарлығаш'],['zhalbyr-1945','«Жалбыр», 1945'],['kamka-1943','Қамқа, 1943'],['tana-1953','Тана, 1953'],['akzhunis','Ақжүніс'],['aiman-sholpan','«Айман – Шолпан»'],['carmen-fan','Кармен'],['carmen-kenzhetaev','Кармен мен Эскамильо'],['chio-chio-san','«Чио-Чио-сан»'],['er-targyn-akzhunis','«Ер Тарғын»'],['kamka-role','Қамқа'],['teren-kol','«Терең көл», альбом беті'],['afisha-1941','КазФотоИздат, 1941'],['certificate-1939-1975','Халық әртісі куәлігі'],['telegram-kunaev','Д. А. Қонаевқа жеделхат'],['letter-shepherds','Шопандардың алғыс хаты'],['repertoire-passport','Репертуарлық паспорт'],['borovoe','Бурабай'],['family-001','Отбасылық фото'],['family-003','Отбасылық фото'],['grandson-nurlan','Немересі Нұрлан'],['semero-smelyh','«Семеро смелых»'],['choir','Хор']];
+const LOCAL=[['portrait-medals','Портрет, «Құрмет белгісі» ордені'],['leningrad-1937','Ленинград, 1937'],['front-1942','Майданда, 1942'],['front-szf-1942','С.-З.Ф., 23.VII.1942'],['troupe-1930s','Қазақ сахнасының алғашқы буыны'],['komsomol-lake','Комсомол көлінің құрылысшылары алдында'],['carmen-1948-scene','«Кармен», 1948'],['kyz-zhibek-1968','«Қыз Жібек», 1968'],['karlygash-abai','Қарлығаш'],['zhalbyr-1945','«Жалбыр», 1945'],['kamka-1943','Қамқа, 1943'],['tana-1953','Тана, 1953'],['akzhunis','Ақжүніс'],['aiman-sholpan','«Айман – Шолпан»'],['carmen-fan','Кармен'],['carmen-kenzhetaev','Кармен мен Эскамильо'],['chio-chio-san','«Чио-Чио-сан»'],['er-targyn-akzhunis','«Ер Тарғын»'],['kamka-role','Қамқа'],['teren-kol','«Терең көл», альбом беті'],['afisha-1941','КазФотоИздат, 1941'],['certificate-1939-1975','Халық әртісі куәлігі'],['telegram-kunaev','Д. А. Қонаевқа жеделхат'],['letter-shepherds','Шопандардың алғыс хаты'],['repertoire-passport','Репертуарлық паспорт'],['borovoe','Бурабай'],['family-001','Отбасылық фото'],['family-003','Отбасылық фото'],['grandson-nurlan','Немересі Нұрлан'],['semero-smelyh','«Семеро смелых»']];
 const LOCAL_CAT={'certificate-1939-1975':'doc','telegram-kunaev':'doc','letter-shepherds':'doc','repertoire-passport':'doc','afisha-1941':'bill','borovoe':'family','family-001':'family','family-003':'family','grandson-nurlan':'family','semero-smelyh':'family'};
 ['carmen-1948-scene','kyz-zhibek-1968','karlygash-abai','zhalbyr-1945','kamka-1943','tana-1953','akzhunis','aiman-sholpan','carmen-fan','carmen-kenzhetaev','chio-chio-san','er-targyn-akzhunis','kamka-role','teren-kol'].forEach(k=>LOCAL_CAT[k]='stage');
 
 /* ───────────── AUDIO ───────────── */
-const Snd={ctx:null,on:false,nodes:null,el:null,
+const Snd={ctx:null,on:false,nodes:null,el:null,want:false,openP:null,op:null,
+  /* the opening's sound: the hall talking, the ovation as the curtains part, her voice from the film clip, then the TV speaker */
+  openLoad(){const c=this.ctx;if(!c)return Promise.resolve(null);
+    return this.openP||(this.openP=fetch('audio/opening.mp3',{priority:'low'}).then(r=>r.ok?r.arrayBuffer():null)
+      .then(a=>a&&new Promise(ok=>c.decodeAudioData(a,ok,()=>ok(null)))).catch(()=>null))},
+  openPlay(){const c=this.ctx;if(!c||!this.want)return;c.resume&&c.resume();const t=performance.now();
+    this.openLoad().then(b=>{if(!b||finished)return;const off=(performance.now()-t)/1000;if(off>b.duration-.5)return;
+      const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=.32;s.connect(g).connect(c.destination);s.start(0,off);this.op={s,g}})},
+  openStop(){if(!this.op)return;const {s,g}=this.op,c=this.ctx;this.op=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(0,c.currentTime+.7);setTimeout(()=>{try{s.stop()}catch(e){}},800)},
+  /* changing the channel: the knob's clunk and a burst of snow */
+  zap(){const c=this.ctx;if(!c||!this.want)return;const len=c.sampleRate*.6|0,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++){const e=i<len*.12?1:Math.exp(-(i-len*.12)/(len*.22));d[i]=(Math.random()*2-1)*e*.13}
+    const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=1100;s.connect(f).connect(c.destination);s.start();this.click()},
   init(){if(this.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();},
   start(){this.init();const c=this.ctx;if(!c)return;c.resume&&c.resume();
     const len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
@@ -107,12 +119,13 @@ const Snd={ctx:null,on:false,nodes:null,el:null,
     const s=c.createBufferSource();s.buffer=b;s.loop=true;
     const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=.5;
     const hum=c.createOscillator();hum.frequency.value=50;const hg=c.createGain();hg.gain.value=.006;hum.connect(hg);
-    const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.55,c.currentTime+1.2);
+    const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.07,c.currentTime+1.2);
     s.connect(bp).connect(g);hg.connect(g);g.connect(c.destination);s.start();hum.start();
     this.nodes={s,hum,g};
-    /* on the published site, try to play her own recording from Drive under the crackle */
-    if(!this.el){const a=new Audio();a.preload='none';a.crossOrigin=null;a.src='https://drive.usercontent.google.com/download?id='+AUDIOS[0][0]+'&export=download';a.volume=.85;this.el=a;}
-    this.el.play().then(()=>{g.gain.linearRampToValueAtTime(.18,c.currentTime+2)}).catch(()=>{});
+    /* her singing (from the film clip in the family archive), with only a faint crackle under it */
+    if(!this.el){const a=new Audio('audio/song78.mp3');a.preload='auto';a.loop=true;a.volume=.9;this.el=a}
+    const rp=document.querySelector('#player audio');if(rp)rp.pause();
+    this.el.play().catch(()=>{});
   },
   stop(){if(this.nodes){const {s,hum,g}=this.nodes,c=this.ctx;g.gain.linearRampToValueAtTime(0,c.currentTime+.6);setTimeout(()=>{try{s.stop();hum.stop()}catch(e){}},700);this.nodes=null}
     if(this.el)this.el.pause();},
@@ -131,7 +144,17 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-play]'))setPlay
 
 /* ───────────── RENDER CONTENT ───────────── */
 $('#timeline').innerHTML='<div class="tl-track">'+TL.map(([y,t,d,dark])=>`<div class="tl${dark?' dark':''}"><b>${y}</b><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`).join('')+'</div>';
-$('#timeline').insertAdjacentHTML('afterend','<p class="tl-hint">← таспаны жылжытыңыз →</p>');
+/* the chronicle strip moves by itself: the section holds still while you scroll, and the film strip slides along */
+(function tlPin(){const tl=$('#timeline');if(!tl)return;const RMq=matchMedia('(prefers-reduced-motion:reduce)');
+  const pin=document.createElement('div');pin.className='tl-pin';const st=document.createElement('div');st.className='tl-sticky';
+  tl.parentNode.insertBefore(pin,tl);pin.appendChild(st);st.appendChild(tl);
+  const tr=tl.firstElementChild;let dist=0,cur=0,tgt=0,run=false;
+  const measure=()=>{if(RMq.matches){pin.style.height='';tr.style.transform='';dist=0;return}dist=Math.max(0,tr.scrollWidth-tl.clientWidth);pin.style.height=dist?(st.offsetHeight+dist*1.1)+'px':''};
+  const step=()=>{cur+=(tgt-cur)*.2;if(Math.abs(tgt-cur)<.3)cur=tgt;tr.style.transform=`translate3d(${(-cur).toFixed(1)}px,0,0)`;if(cur!==tgt)requestAnimationFrame(step);else run=false};
+  const onS=()=>{if(!dist)return;const r=pin.getBoundingClientRect(),top=parseFloat(getComputedStyle(st).top)||0,span=r.height-st.offsetHeight;
+    tgt=Math.min(1,Math.max(0,(top-r.top)/(span||1)))*dist;if(!run){run=true;requestAnimationFrame(step)}};
+  addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{measure();onS()});
+  if(window.ResizeObserver)new ResizeObserver(()=>{measure();onS()}).observe(tl);measure()})();
 $('#roles').innerHTML=ROLES.map(([img,r,w,y,x])=>`<figure class="role" data-lb data-cap="${esc(r+' · '+w+(x?' · '+x:'')+(y?' · '+y:''))}"><img src="img/${img}.webp" alt="${esc(r)}" loading="lazy">${y?`<span class="yr">${y}</span>`:''}<div><b>${esc(r)}</b><small>${esc(w)}</small>${x?`<i>${esc(x)}</i>`:''}</div></figure>`).join('');
 $('#repTable tbody').innerHTML=REP.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><small>${esc(r[3])}</small></td></tr>`).join('');
 $('#cast').innerHTML=CAST.map(([n,d])=>`<div class="person rv"><span class="ini">${esc(n.replace(/^[^А-ЯӘҒҚҢӨҰҮҺІA-Z]*/,'')[0])}</span><div><b>${esc(n)}</b><span>${esc(d)}</span></div></div>`).join('');
@@ -143,11 +166,18 @@ $('#videos').addEventListener('click',e=>{const b=e.target.closest('button[data-
   const f=document.createElement('iframe');f.src=drive(b.dataset.id);f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f)});
 /* audio: radio dial + discs */
 $('#audios').innerHTML=`<div class="radio-face" id="rface"><div class="scale"></div>${AUDIOS.map(([,t],i)=>`<span class="st" style="left:${8+i*84/(AUDIOS.length-1)}%">${esc(t.replace(/[«»]/g,''))}</span>`).join('')}<i class="ndl"></i><span class="band">ДВ · СВ · КВ · УКВ</span></div>`+
-  AUDIOS.map(([id,t,s])=>`<button class="disc" data-id="${id}"><span class="vin"></span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join('')+'<div class="player" id="player"></div>';
-$('#audios').addEventListener('click',e=>{const b=e.target.closest('.disc');if(!b)return;if(playing)setPlaying(false);
-  const all=$$('.disc'),i=all.indexOf(b);all.forEach(r=>r.classList.toggle('on',r===b));
-  $('#rface').style.setProperty('--x',(8+i*84/(AUDIOS.length-1))+'%');
-  $('#player').innerHTML=`<iframe src="${drive(b.dataset.id)}" title="${esc($('b',b).textContent)}" allow="autoplay"></iframe>`});
+  AUDIOS.map(([id,t,s,f])=>f?`<button class="disc" data-src="${f}"><span class="vin"></span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`
+    :`<a class="disc ext" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><span class="vin"></span><span><b>${esc(t)}</b><small>${esc(s)} ↗</small></span></a>`).join('')+
+  '<div class="player" id="player"><audio controls preload="none"></audio><p class="now"></p></div>';
+{const au=$('#player audio');
+ au.addEventListener('play',()=>{if(playing)setPlaying(false);$$('.disc[data-src]').forEach(r=>r.classList.toggle('on',r.dataset.src===au.getAttribute('src')))});
+ au.addEventListener('pause',()=>$$('.disc').forEach(r=>r.classList.toggle('on',false)));
+ au.addEventListener('ended',()=>{const all=$$('.disc[data-src]'),i=all.findIndex(r=>r.dataset.src===au.getAttribute('src'));if(all[i+1])all[i+1].click()});
+ $('#audios').addEventListener('click',e=>{const b=e.target.closest('.disc[data-src]');if(!b)return;
+  const all=$$('.disc'),i=all.indexOf(b);$('#rface').style.setProperty('--x',(8+i*84/(AUDIOS.length-1))+'%');
+  if(au.getAttribute('src')===b.dataset.src&&!au.paused){au.pause();return}
+  if(au.getAttribute('src')!==b.dataset.src){au.src=b.dataset.src;$('#player .now').textContent=$('b',b).textContent}
+  au.play().catch(()=>{})});}
 
 /* gallery */
 let ARCH=[];const CATS={all:'Барлығы',stage:'Сахна',photo:'Фото',doc:'Құжаттар',bill:'Афишалар',family:'Отбасы'};
@@ -252,9 +282,9 @@ const intro=$('#intro');let timers=[],started=false;
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
 function cls(...c){intro.className=c.join(' ')}
 let finished=false;
-function finish(){if(finished)return;finished=true;timers.forEach(clearTimeout);timers=[];const v=document.querySelector('.i-film');if(v)v.pause();window.__filmOn=false;document.dispatchEvent(new Event('intro:done'));intro.classList.add('gone');document.body.classList.remove('intro-on');document.body.classList.add('ready');intro.setAttribute('aria-hidden','true');
+function finish(){if(finished)return;finished=true;Snd.openStop();timers.forEach(clearTimeout);timers=[];const v=document.querySelector('.i-film');if(v)v.pause();window.__filmOn=false;document.dispatchEvent(new Event('intro:done'));intro.classList.add('gone');document.body.classList.remove('intro-on');document.body.classList.add('ready');intro.setAttribute('aria-hidden','true');
   Cinema.land();setTimeout(observe,1400);setTimeout(()=>{intro.style.display='none'},1300);}
-function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.init();
+function runIntro(withSound){if(started)return;started=true;if(withSound){Snd.init();Snd.want=true;Snd.openLoad()}
   if(RM){finish();return}
   const num=$('#iNum');const L=$$('.i-lines p');
   cls('s-run','s-count');[3,2,1].forEach((n,i)=>at(i*800,()=>{num.textContent=n;Snd.click()}));
@@ -270,15 +300,28 @@ function runIntro(withSound){if(started)return;started=true;if(withSound)Snd.ini
     at(tt+120,()=>{cls('s-run','s-stage','s-slam',...keep);Cinema.FX.hit()});
     at(tt+1700,finish)}
   /* the opening is one Blender camera move: the hall, the curtains part on her silhouette, then the stage turns out to be on an old TV */
-  function filmPath(t0){cls('s-run','s-stage','s-film');window.__filmOn=true;try{F.currentTime=0}catch(e){}const pr=F.play();if(pr&&pr.catch)pr.catch(()=>{});
+  /* the film and its TV overlay share one 1152x648 frame: cover on wide screens; on a tall phone the pull-back shrinks it so the whole set fits */
+  const FR=$('.i-frame');let frMode='cover';
+  function frLay(mode,ms){if(!FR)return;if(mode)frMode=mode;const P=FR.parentElement,W=P.clientWidth||innerWidth,H=P.clientHeight||innerHeight,sc=Math.max(W/1152,H/648);
+    let s=sc,cx=576,cy=324;const ft=Math.min(W*.94/430,H*.9/470),fit=frMode!=='cover'&&ft<sc&&W<H*1.3;
+    if(frMode!=='cover'){const b=fit?ft:sc;cx=682;cy=fit?262:324;s=b;if(frMode==='pic'){s=Math.max(b,Math.min(b*1.2,W*.94/400));cy=fit?262:285}}
+    const ax=W/2,ay=H/2;
+    let tx=ax-cx*s,ty=ay-cy*s;if(1152*s>=W)tx=Math.min(0,Math.max(W-1152*s,tx));else tx=(W-1152*s)/2;if(648*s>=H)ty=Math.min(0,Math.max(H-648*s,ty));
+    FR.classList.toggle('fit',fit);FR.style.transition=ms?`transform ${ms}ms cubic-bezier(.4,0,.2,1)`:'none';FR.style.transform=`translate(${tx}px,${ty}px) scale(${s})`}
+  frLay('cover',0);addEventListener('resize',()=>frLay(null,0));
+  function filmPath(t0){cls('s-run','s-stage','s-film');frLay('cover',0);window.__filmOn=true;try{F.currentTime=0}catch(e){}const pr=F.play();if(pr&&pr.catch)pr.catch(()=>{});Snd.openPlay();
     L.forEach((p,i)=>at(t0+300+i*1450,()=>{L.forEach(q=>q.classList.remove('on'));void p.offsetWidth;p.classList.add('on')}));
     at(t0+6200,()=>L.forEach(q=>q.classList.remove('on')));
     at(t0+4400,()=>Snd.whoosh());
+    at(t0+8500,()=>frLay('tv',3900));
     at(t0+10300,()=>cls('s-run','s-stage','s-film','s-vt'));
     at(t0+12100,()=>cls('s-run','s-stage','s-film','s-vt','s-vz'));
-    montage(t0+13000,['s-film'])}
+    /* at the end of the pull-back someone turns the knob: snow, then her and her friends on the screen, then the site */
+    at(t0+12750,()=>{cls('s-run','s-stage','s-film','s-vz','s-zap');Snd.zap()});
+    at(t0+13400,()=>{cls('s-run','s-stage','s-film','s-vz','s-pic');frLay('pic',4200)});
+    at(t0+17600,finish)}
   function domPath(t0){
-    at(t0,()=>cls('s-run','s-stage','s-sil'));
+    at(t0,()=>cls('s-run','s-stage','s-sil'));at(t0+3250,()=>Snd.openPlay());at(t0+14500,()=>Snd.openStop());
     L.forEach((p,i)=>at(t0+500+i*1750,()=>{L.forEach(q=>q.classList.remove('on'));void p.offsetWidth;p.classList.add('on')}));
     at(t0+500+4*1750+300,()=>{cls('s-run','s-stage','s-open');Snd.whoosh()});
     at(t0+500+4*1750+900,()=>cls('s-run','s-stage','s-open','s-tv'));
