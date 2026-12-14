@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<script>/* the opening film is fetched whole before anything else, so it never stops to buffer */
+window.__intro=fetch("video/intro.mp4").then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>null);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Үрия Тұрдықұлова (1910–1992) · Қазақтың алғашқы кәсіби опера әншісі</title>
+<meta name="description" content="Үрия (Ұлбосын) Тұрдықұлова — қазақтың алғашқы кәсіби опера әншісі, Мәскеу консерваториясында оқыған алғашқы қазақ әйелі. Мұрағат құжаттары мен фотосуреттерге негізделген ғылыми-зерттеу жобасы.">
+<meta name="theme-color" content="#0a0706">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cinema.css">
+</head>
+<body class="intro-on" data-act="home">
+
+<!-- the record that spins behind everything -->
+<canvas id="deck" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<!-- ════════════ COLD OPEN ════════════ -->
+<div id="intro" aria-hidden="false">
+  <div class="i-start">
+    <p class="i-pre">Ұлттық опера тарихынан · ғылыми-зерттеу жобасы</p>
+    <button id="iGo" class="i-go"><span>Пердені ашу</span></button>
+    <small>Дыбыспен көрген дұрыс · бірнеше секундтан соң өзі басталады</small>
+  </div>
+  <div class="i-count" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" class="ring"/><circle cx="100" cy="100" r="74" class="ring thin"/><path d="M100 0V200M0 100H200" class="cross"/><circle cx="100" cy="100" r="46" class="sweep"/></svg>
+    <b id="iNum">3</b>
+  </div>
+  <div class="i-stage">
+    <video class="i-film" muted playsinline preload="auto" aria-hidden="true"></video>
+    <p class="i-vt"><span>ҮРИЯ ТҰРДЫҚҰЛОВА</span><em>1910 — 1992</em></p>
+    <div class="i-curtain-back"></div>
+    <div class="i-spot"></div>
+    <figure class="i-sil"><img src="img/sil.webp" alt=""></figure>
+    <div class="i-lines">
+      <p class="l1">1910 жыл. Сарыағаш.</p>
+      <p class="l2">Ол қазақтың алғашқы кәсіби опера әншісі болды.</p>
+      <p class="l3">Кейін атағын тартып алды. Жазбаларын өшірді.</p>
+      <p class="l4">Бұл — оның даусының оралуы.</p>
+    </div>
+    <div class="i-tv">
+      <div class="tv-body">
+        <div class="tv-screen">
+          <img class="tv-choir" src="img/choir.webp" alt="">
+          <div class="tv-title"><span>ҮРИЯ</span><span>ТҰРДЫҚҰЛОВА</span><em>1910 — 1992</em></div>
+          <i class="tv-scan"></i><i class="tv-static"></i><i class="tv-glass"></i>
+        </div>
+        <div class="tv-panel"><i></i><i></i><span>№ 1949</span></div>
+      </div>
+      <div class="tv-legs"><i></i><i></i></div>
+      <p class="tv-cap">Хор · мұрағаттық кадр</p>
+    </div>
+    <div class="i-montage"><img src="img/semero-smelyh.webp" alt=""><img src="img/leningrad-1937.webp" alt=""><img src="img/carmen-fan.webp" alt=""><img src="img/kamka-1943.webp" alt=""><img src="img/front-1942.webp" alt=""><img src="img/troupe-1930s.webp" alt=""><img src="img/tana-1953.webp" alt=""><img src="img/akzhunis.webp" alt=""><img src="img/zhalbyr-1945.webp" alt=""><img src="img/kyz-zhibek-1968.webp" alt=""><img src="img/certificate-1939-1975.webp" alt=""><img src="img/portrait-medals.webp" alt=""></div>
+    <div class="i-slam"><b>ҮРИЯ</b><i></i></div>
+    <div class="curtain cl"></div><div class="curtain cr"></div>
+    <div class="valance"></div>
+  </div>
+  <button id="iSkip" class="i-skip">Өткізу <span>⏭</span></button>
+</div>
+
+<!-- title card between acts -->
+<div id="tcard" aria-hidden="true"><p class="tc-n"></p><h2 class="tc-t"></h2><i class="tc-line"></i><p class="tc-y"></p></div>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ════════════ NAV ════════════ -->
+<header id="top">
+  <a href="#/" class="mono" aria-label="Басты бет"><span>Ү</span><span>Т</span></a>
+  <nav id="nav" aria-label="Бөлімдер">
+    <a href="#/omir" data-act="omir"><i>I</i><span>Өмір жолы</span></a>
+    <a href="#/sakhna" data-act="sakhna"><i>II</i><span>Сахна</span></a>
+    <a href="#/maidan" data-act="maidan"><i>III</i><span>Майдан мен замандастар</span></a>
+    <a href="#/oralu" data-act="oralu"><i>IV</i><span>Үнсіз жылдар</span></a>
+    <a href="#/muragat" data-act="muragat"><i>V</i><span>Мұрағат</span></a>
+  </nav>
+  <button id="snd" class="snd" aria-pressed="false" aria-label="Пластинка: дыбысты қосу"><i class="eq"><b></b><b></b><b></b></i><span>78</span></button>
+  <button id="menuBtn" class="menu-btn" aria-label="Мәзір" aria-expanded="false"><i></i><i></i></button>
+  <div class="reel" aria-hidden="true"><b id="prog"></b></div>
+</header>
+
+<main id="main">
+
+<!-- ════════════ PROLOGUE ════════════ -->
+<section class="page" id="p-home" data-act="home">
+  <div class="hero">
+    <div class="hero-bg">
+      <i class="drape l"></i><i class="drape r"></i>
+      <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
+      <canvas id="dust"></canvas>
+      <i class="floor"></i>
+    </div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="kicker rv">Ғылыми-зерттеу жобасы · Қазақ операсының тарихы</p>
+        <h1 class="mega" aria-label="Үрия Тұрдықұлова">
+          <span class="ln"><span class="gold" data-t="ҮРИЯ">ҮРИЯ</span></span>
+          <span class="ln"><span class="gold" data-t="ТҰРДЫҚҰЛОВА">ТҰРДЫҚҰЛОВА</span></span>
+        </h1>
+        <p class="sub rv">Ұлбосын · қазақтың алғашқы кәсіби опера әншісі,<br>Мәскеу консерваториясында оқыған алғашқы қазақ әйелі</p>
+        <p class="dates rv"><span>1910</span><i></i><span>1992</span><a href="#/omir#dau" class="q" title="Даталар туралы деректер әртүрлі">?</a></p>
+        <div class="cta rv">
+          <a href="#/omir" class="btn gold-btn">Зерттеуді оқу</a>
+          <a href="#/muragat" class="btn ghost">Мұрағатқа өту</a>
+          <button class="btn ghost play" data-play><i class="eq"><b></b><b></b><b></b></i>Пластинканы тыңдау</button>
+        </div>
+      </div>
+    </div>
+    <a href="#facts" class="scroll-cue" aria-label="Төмен"><i></i></a>
+  </div>
+
+  <section class="facts" id="facts">
+    <div class="fact rv"><b data-n="1931">1931</b><span>Мәскеу консерваториясына түсті</span></div>
+    <div class="fact rv"><b data-n="1939">1939</b><span>Қазақ ССР-інің халық әртісі</span></div>
+    <div class="fact rv"><b data-n="64">64</b><span>майдандағы концерт, 1942<small>қазақ өнерпаздарының бригадасы</small></span></div>
+    <div class="fact rv red"><b data-n="1950">1950</b><span>атағынан айырылып, театрдан шығарылды</span></div>
+    <div class="fact rv"><b data-n="1975">1975</b><span>халық әртісі атағы қайтарылды</span></div>
+    <div class="fact rv"><b>≈200</b><span>өшірілген жазба<small>ауызша дерек, расталмаған</small></span></div>
+  </section>
+
+  <section class="manifest">
+    <div class="wrap narrow">
+      <p class="eyebrow rv">Неге бұл есім маңызды</p>
+      <p class="lede rv">Қазақ операсы 1930-жылдары туды. Оның алғашқы буынында Мәскеуде кәсіби вокалдық білім алған бір әйел болды. Оның есімі 1950 жылы ресми тарихтан алынып тасталды, ал 1975 жылы ғана қайтарылды. Бұл жоба сол үзілген жолды құжаттар арқылы қайта жалғауға тырысады.</p>
+    </div>
+  </section>
+
+  <section class="programme">
+    <div class="wrap">
+      <header class="prog-h rv"><p class="eyebrow">Бағдарлама</p><h2>Бес перде</h2><p>Әр перде — әншінің өміріндегі бір кезең және оған сәйкес дереккөздер.</p></header>
+      <div class="acts">
+        <a href="#/omir" class="act-card rv" style="--i:0"><img src="img/semero-smelyh.webp" alt=""><span class="n">I</span><b>Өмір жолы</b><small>1910–1950 · Қапланбектен Мәскеуге, Мәскеуден Алматы сахнасына</small></a>
+        <a href="#/sakhna" class="act-card rv" style="--i:1"><img src="img/carmen-fan.webp" alt=""><span class="n">II</span><b>Сахна</b><small>Кармен, Қамқа, Ақжүніс, Тана · рөлдер мен репертуар</small></a>
+        <a href="#/maidan" class="act-card rv" style="--i:2"><img src="img/front-1942.webp" alt=""><span class="n">III</span><b>Майдан мен замандастар</b><small>1942 жылғы концерттік бригада · қазақ сахнасының алғашқы буыны</small></a>
+        <a href="#/oralu" class="act-card rv" style="--i:3"><img src="img/certificate-1939-1975.webp" alt=""><span class="n">IV</span><b>Үнсіз жылдар</b><small>1950 · Қарағанды · филармония · 1975 жылғы оралу</small></a>
+        <a href="#/muragat" class="act-card rv" style="--i:4"><img src="img/afisha-1941.webp" alt=""><span class="n">V</span><b>Мұрағат</b><small>Бейне, дыбыс, 250-ден астам сурет пен құжат, дереккөздер</small></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ════════════ ACT I ════════════ -->
+<section class="page" id="p-omir" data-act="omir" data-machine="patefon" data-label="ӨМІР ЖОЛЫ · 1910 · 1950 ·" data-next="sakhna">
+  <header class="act-h">
+    <div class="act-bg"><img src="img/semero-smelyh.webp" alt=""></div>
+    <div class="act-h-in">
+      <div class="act-t">
+        <p class="act-n">I перде</p>
+        <h2 class="act-title">Өмір жолы</h2>
+        <p class="act-sub">Қапланбектен Мәскеуге, Мәскеуден Алматы сахнасына · 1910–1950</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="article">
+    <aside class="toc"><p>Мазмұны</p><ol></ol></aside>
+    <div class="body">
+
+      <div class="abstract rv">
+        <p class="tag">Аннотация</p>
+        <p>Жұмыс қазақ опера өнерінің бастауында тұрған, бірақ ұзақ уақыт ресми тарихтан тыс қалған әнші Үрия (Ұлбосын) Тұрдықұлованың (1910–1992) өмірі мен шығармашылығын мұрағат құжаттары, сахналық фотосуреттер және отбасылық куәліктер негізінде қалпына келтіруге арналған. Мақсат — әншінің өмірбаянындағы анық және даулы деректерді бір-бірінен ажыратып, оның есімін ұлттық мәдениет тарихындағы лайықты орнына қайтаруға үлес қосу.</p>
+        <dl>
+          <dt>Дереккөздер</dt><dd>өмірбаяндық анықтама, мұрағат шифрлары бар құжат көшірмелері, сахналық фото қолтаңбалары, 1941 жылғы фотожинақ, отбасы куәлігі.</dd>
+          <dt>Әдіс</dt><dd>дереккөздерді салыстыру (кросс-верификация), фотосуреттердегі жазуларды тарихи контекстпен тексеру.</dd>
+          <dt>Кілт сөздер</dt><dd>қазақ операсы · Мәскеу консерваториясы · майдандық бригада · 1950 жылғы қуғын · ақталу</dd>
+        </dl>
+      </div>
+
+      <h3 id="bastau" class="rv">Бастау: Қапланбек ауылы</h3>
+      <p class="drop rv">Үрия Тұрдықұлова 1910 жылы 7 тамызда қазіргі Түркістан облысы Сарыағаш ауданындағы Қапланбек ауылында дүниеге келген<a class="fn" href="#src-1">1</a>. Кеңес кезеңінде бұл мекен «Коммунизм» кеңшарының «Мәтібұлақ» шағын ауылы деп аталған. Құжаттарда оның екінші есімі де кездеседі — Ұлбосын.</p>
+      <p class="rv">Алайда туған датаға қатысты деректер бір-біріне толық сәйкес келмейді. Кейбір ашық анықтамалық дереккөздерде 1911 жыл көрсетілген<a class="fn" href="#src-11">11</a>. Отбасының айтуынша, әншінің төлқұжатында тек 1910 жыл жазылған, күні мен айы жоқ, ал әншінің өзі қыста туғанын айтып жүрген<a class="fn" href="#src-2">2</a>. Сондықтан бұл жұмыста 1910 жыл негізгі нұсқа ретінде алынды, ал нақты күн ашық мәселе ретінде қалдырылды.</p>
+      <p class="rv">Туған ауылдың бүгінгі атауы да анықтауды қажет етеді: отбасы Қапланбек ауылы қазір Ақниет деп аталуы мүмкін екенін айтады, бірақ бұл дерек құжатпен әлі расталған жоқ<a class="fn" href="#src-2">2</a>.</p>
+
+      <h3 id="tashkent" class="rv">Ташкент: алғашқы ұстаздар · 1922–1925</h3>
+      <p class="rv">1922 жылы он екі жасар Үрия Ташкенттегі «Киргизинпрос» оқу орнының даярлық курсына келеді<a class="fn" href="#src-1">1</a>. Ол кезде қазақтар ресми құжаттарда «қырғыз» деп аталатын, сондықтан бұл атау Ташкенттегі қазақ жастарына арналған халық ағарту институтын білдіреді. 1920-жылдардың басында Ташкент қазақ зиялылары мен жас өнерпаздарының маңызды орталықтарының бірі болды.</p>
+      <p class="rv">Осы жерде оның тағдырына екі адам ерекше әсер етеді. Жастар қозғалысының көрнекті қайраткері Ғани Мұратбаевтың көмегімен ол Халық ағарту институтының дайындық курсына тыңдаушы болып қабылданады. Ал кейін қазақ кәсіби театрының негізін қалаушылардың бірі болған Құрманбек Жандарбеков оны хорға алады<a class="fn" href="#src-1">1</a>.</p>
+      <figure class="fig wide rv" data-lb>
+        <img src="img/choir.webp" alt="Хор, мұрағаттық фото" loading="lazy">
+        <figcaption><b>Хор.</b> Мұрағаттық фотосурет. Түсірілген жері мен жылы фотода көрсетілмеген. <span class="src">Отбасы мұрағаты</span></figcaption>
+      </figure>
+      <p class="rv">1925 жылы Париж сапарынан оралған әнші Әміре Қашаубаев жас Үрияның табиғи дауысын тыңдап, оны шыңдау керек екенін айтады және Мәскеуге оқуға баруға кеңес береді<a class="fn" href="#src-1">1</a>. Қашаубаев сол жылы Париждегі халықаралық көрмеде қазақ әнін еуропалық тыңдарманға таныстырған әнші ретінде белгілі. Оның кеңесі Үрияның кейінгі жолын айқындады.</p>
+
+      <blockquote class="pull rv"><p>Мәскеу консерваториясында оқыған алғашқы қазақ әйелі.</p><cite>Өмірбаяндық анықтамадан<a class="fn" href="#src-1">1</a></cite></blockquote>
+
+      <h3 id="maskeu" class="rv">Мәскеу: кәсіби мектеп · 1926–1933</h3>
+      <p class="rv">1926–1930 жылдары Үрия Мәскеудегі Сталин атындағы Шығыс еңбекшілерінің коммунистік университетінің дайындық бөлімінде оқиды<a class="fn" href="#src-1">1</a>. Бұл университет 1921 жылы ашылған еді. Онда Кеңес Одағының шығыс республикалары мен Шығыс елдерінен келген жастар білім алатын.</p>
+      <p class="rv">1931–1933 жылдары ол Мәскеу консерваториясының әншілер даярлайтын факультетінде білім алады<a class="fn" href="#src-1">1</a>. Анықтамада ұстаздарының оның дауысының күшіне, бояуына және диапазонына ерекше мән бергені айтылады. Осылайша Үрия Мәскеу консерваториясында оқыған алғашқы қазақ әйелі болды. Бұл кезде ұлттық музыкалық театр әлі құрылмаған еді, сондықтан ол кәсіби вокалдық мектептен өткен алғашқы қазақ әншілерінің бірі ретінде Алматыға оралады.</p>
+
+      <h3 id="almaty" class="rv">Алматы сахнасы · 1933–1950</h3>
+      <p class="rv">1933 жылы Қазақ Халық ағарту комиссариаты оны Қызылордадағы театрға шақырады, бірақ ол тікелей Алматыға келеді<a class="fn" href="#src-1">1</a>. Мұнда ол Қазақ драма театрында әнші-актриса болып істейді. Сахнадағы әріптестері — Қанабек Байсейітов, Манарбек Ержанов, Күләш Байсейітова, яғни қазақ кәсіби сахнасының негізін қалаған буын.</p>
+      <p class="rv">1933–1934 жылдары Алматыда қазақ музыкалық театры құрылды, кейін ол Абай атындағы Опера және балет театры болды. Үрияның шығармашылық жолы ұлттық опера жанрының дәл осы қалыптасу кезеңіне тұспа-тұс келеді. Е. Брусиловскийдің «Қыз Жібек», «Жалбыр», «Ер Тарғын» операларының алғашқы қойылымдарындағы рөлдер оның репертуарының өзегіне айналды (толығырақ — <a href="#/sakhna">II перде</a>).</p>
+      <div class="fig-pair rv">
+        <figure class="fig" data-lb><img src="img/leningrad-1937.webp" alt="Ленинград, 1937" loading="lazy"><figcaption><b>Ленинград, 1937.</b> К. Байсейітова, Ш. Жиенқұлова, Ү. Тұрдықұлова. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/portrait-medals.webp" alt="Ордендері тағылған портрет" loading="lazy"><figcaption><b>Портрет.</b> Кеудесінде «Құрмет белгісі» ордені. <span class="src">Drive қоры, «УРИЯ»</span></figcaption></figure>
+      </div>
+      <p class="rv">1936 жылы Мәскеуде қазақ әдебиеті мен өнерінің алғашқы онкүндігі өтіп, жас қазақ музыкалық театры бүкілодақтық деңгейде танылды. Сол жылы Үрия Тұрдықұлова еңбегі сіңген әртіс атағын алып, «Құрмет белгісі» орденімен марапатталады<a class="fn" href="#src-1">1</a>. Ал 1939 жылғы 16 наурыздағы Қазақ ССР Жоғарғы Кеңесі Президиумының жарлығымен оған Қазақ ССР-інің халық әртісі атағы берілді<a class="fn" href="#src-3">3</a>. Ол кезде оның жасы небәрі 28-де еді.</p>
+
+      <h3 id="khronika" class="rv">Хроника</h3>
+      <div class="timeline rv" id="timeline"></div>
+
+      <h3 id="dau" class="rv">Деректердегі қайшылықтар</h3>
+      <p class="rv">Ғылыми адалдық үшін төмендегі деректер бір нұсқаға келтірілмей, бар қалпында көрсетілді. Әр жолда дереккөз белгіленген.</p>
+      <div class="conflicts rv">
+        <div class="cf-row head"><span>Мәселе</span><span>Нұсқа А</span><span>Нұсқа Б</span><span>Түсініктеме</span></div>
+        <div class="cf-row"><span>Туған жылы мен күні</span><span>7 тамыз 1910<a class="fn" href="#src-1">1</a></span><span>1911<a class="fn" href="#src-11">11</a></span><span>Төлқұжатта тек 1910 жыл, күні жоқ; әнші «қыста туғанмын» деген<a class="fn" href="#src-2">2</a></span></div>
+        <div class="cf-row"><span>Қайтыс болған күні</span><span>6 тамыз 1992<a class="fn" href="#src-2">2</a></span><span>1991<a class="fn" href="#src-11">11</a></span><span>Анықтамада да 1992 жыл<a class="fn" href="#src-1">1</a></span></div>
+        <div class="cf-row"><span>Туған ауылдың қазіргі атауы</span><span>Қапланбек<a class="fn" href="#src-1">1</a></span><span>Ақниет (?)<a class="fn" href="#src-2">2</a></span><span>Расталмаған, тексеру қажет</span></div>
+        <div class="cf-row"><span>Есімнің жазылуы</span><span>Үрия, Ұлбосын</span><span>Урия Турдукулова / Турдыкулова</span><span>Орыс тіліндегі құжаттарда екі түрлі жазылады</span></div>
+        <div class="cf-row"><span>Әкесінің аты</span><span>—</span><span>—</span><span>Репертуарлық паспортта қолмен жазылған, оқылмайды<a class="fn" href="#src-6">6</a></span></div>
+      </div>
+    </div>
+  </div>
+  <a class="next-act" href="#/sakhna"><img src="img/carmen-1948-scene.webp" alt=""><span>Келесі перде</span><b>II · Сахна</b></a>
+</section>
+
+<!-- ════════════ ACT II ════════════ -->
+<section class="page" id="p-sakhna" data-act="sakhna" data-machine="radiola" data-label="САХНА · КАРМЕН · ҚАМҚА · АҚЖҮНІС ·" data-next="maidan">
+  <header class="act-h">
+    <div class="act-bg"><img src="img/carmen-1948-scene.webp" alt=""></div>
+    <div class="act-h-in">
+      <div class="act-t">
+        <p class="act-n">II перде</p>
+        <h2 class="act-title">Сахна</h2>
+        <p class="act-sub">Кармен мен Қамқа: ұлттық операның алғашқы бейнелері</p>
+      </div>
+    </div>
+  </header>
+  <div class="article">
+    <aside class="toc"><p>Мазмұны</p><ol></ol></aside>
+    <div class="body">
+      <h3 id="repertuar" class="rv">Репертуардың ауқымы</h3>
+      <p class="drop rv">Үрия Тұрдықұлованың сахналық жолы екі дәстүрдің түйіскен жерінде өтті. Бір жағынан, ол 1930–1940-жылдары жаңадан туған қазақ ұлттық операларының алғашқы орындаушыларының бірі болды. Екінші жағынан, Ж. Бизе, Дж. Пуччини, П. И. Чайковский сияқты еуропалық классиканың партияларын қазақ сахнасында орындады<a class="fn" href="#src-1">1</a>.</p>
+      <p class="rv">Оның рөлдер тізімінде Кармен («Кармен»), Сузуки («Чио-Чио-сан»), Няня («Евгений Онегин») партиялары бар. Опера дәстүрінде бұл партиялар әдетте меццо-сопраноға жазылады. Сондықтан әншінің дауыс түрі меццо-сопрано болуы ықтимал. Бұл — репертуарға қарап жасалған болжам, оны дыбыс жазбалары арқылы тексеру қажет.</p>
+
+      <h3 id="rolder" class="rv">Рөлдер галереясы</h3>
+      <p class="rv">Фотосуреттер әншінің сахналық бейнелерін сақтап қалды. Әр суреттің астына оның түпнұсқадағы жазуы немесе мұрағаттағы файл атауы көрсетілді.</p>
+      <div class="roles" id="roles"></div>
+
+      <h3 id="kesterme" class="rv">Рөлдер кестесі</h3>
+      <div class="table-wrap rv"><table class="rep" id="repTable"><thead><tr><th>Рөл</th><th>Шығарма</th><th>Авторы</th><th>Дерек</th></tr></thead><tbody></tbody></table></div>
+      <p class="note rv">Авторы тек сенімді белгілі болған жағдайда ғана көрсетілді. «Терең көл» мен «Бекет» туындыларының авторлары дереккөздерде көрсетілмеген.</p>
+
+      <h3 id="karmen" class="rv">«Кармен» · 1948</h3>
+      <figure class="fig full rv" data-lb><img src="img/carmen-1948-scene.webp" alt="«Кармен» операсынан көрініс, 1948" loading="lazy"><figcaption><b>«Кармен» операсынан көрініс, 1948.</b> Фото қолтаңбасы: «опера Кармен 1948 год». <span class="src">Drive қоры</span></figcaption></figure>
+      <p class="rv">Кармен партиясы — опера әншісі үшін ең күрделі әрі ең танымал рөлдердің бірі. Мұрағатта Үрия Тұрдықұлованың осы рөлдегі бірнеше суреті сақталған. Солардың бірінде ол Эскамильо рөліндегі Қ. Кенжетаевпен бірге түскен. Ал 1948 жылғы сахна суреті қойылымның толық декорациясын көрсетеді. Бұл фото әнші театрдан шығарылардан екі жыл бұрын түсірілген.</p>
+      <div class="fig-trio rv">
+        <figure class="fig" data-lb><img src="img/carmen-fan.webp" alt="Кармен рөлінде" loading="lazy"><figcaption><b>Кармен.</b> Қара қауырсын желпуішпен. <span class="src">Drive қоры</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/carmen-kenzhetaev.webp" alt="Кармен мен Эскамильо" loading="lazy"><figcaption><b>Кармен — Ү. Тұрдықұлова, Эскамильо — Қ. Кенжетаев.</b> <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/chio-chio-san.webp" alt="«Чио-Чио-сан»" loading="lazy"><figcaption><b>«Чио-Чио-сан».</b> Сузуки партиясы. <span class="src">Файл атауы бойынша</span></figcaption></figure>
+      </div>
+
+      <h3 id="afisha" class="rv">Құжатты зерттеу: 1941 жылғы фотожинақ</h3>
+      <figure class="fig full doc rv" data-lb><img src="img/afisha-1941.webp" alt="КазФотоИздат, 1941" loading="lazy"><figcaption><b>КазФотоИздат, 1941.</b> «Алтын астық», «Ер Тарғын», «Кармен» спектакльдеріне арналған фотожинақ. <span class="src">Drive қоры, «Афиша» бумасы</span></figcaption></figure>
+      <div class="docstudy rv">
+        <div><p class="tag">Не жазылған</p><p>«Тана — нар. артист КССР орденоносец У. Турдукулова», «Сапар — М. Абдуллин». Фото — Невзорова. Бағасы 50 тиын, таралымы 3000 дана<a class="fn" href="#src-5">5</a>.</p></div>
+        <div><p class="tag">Нені көрсетеді</p><p>1941 жылы әнші бір мезгілде үш спектакльдің жетекші орындаушысы ретінде ұсынылған. Атағы мен ордені афишада көрсетілген. Яғни соғыс қарсаңында ол республикадағы ең танымал әншілердің бірі болған.</p></div>
+        <div><p class="tag">Ашық сұрақ</p><p>Тана рөліндегі 1953 жылғы фото да бар. Ол кезде әнші Қарағандыда болған, сондықтан бұл қойылым Қарағанды сахнасында болуы мүмкін. Бұл болжам расталмаған.</p></div>
+      </div>
+
+      <h3 id="ulttyq" class="rv">Ұлттық бейнелер</h3>
+      <p class="rv">Брусиловскийдің «Қыз Жібек» операсында ол Аналық пен Жібектің жеңгесі Дүрияны, «Жалбырда» Қамқаны, «Ер Тарғында» Ақжүністі орындады<a class="fn" href="#src-1">1</a>. М. Әуезовтің «Айман – Шолпан» шығармасында Теңге, «Алтын астықта» Тана, «Гвардия, алға!» операсында Ажар рөлдерін сомдады. Бұл рөлдер қазақ операсының алғашқы буынының репертуарын құрады, ал олардың алғашқы орындаушылары жанрдың сахналық дәстүрін қалыптастырды.</p>
+      <div class="fig-pair rv">
+        <figure class="fig" data-lb><img src="img/kyz-zhibek-1968.webp" alt="«Қыз Жібек», 1968" loading="lazy"><figcaption><b>«Қыз Жібек» операсынан көрініс, 29 қаңтар 1968.</b> Ортада — Ү. Тұрдықұлова. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/kamka-1943.webp" alt="Қамқа, 1943" loading="lazy"><figcaption><b>Қамқа, 1943.</b> <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+      </div>
+      <p class="note rv">Фото қолтаңбаларында кейбір сәйкессіздіктер бар. Мысалы, Қарлығаш рөліндегі бір сурет «Абай» операсымен, ал екіншісі «Жалбыр» операсымен (1945) байланыстырылған. 1968 жылғы суретте Қамқа рөлі «Қыз Жібек» операсында көрсетілген. Бұл жазулар түпнұсқадағыдай берілді, оларды театр мұрағатымен салыстыру қажет.</p>
+    </div>
+  </div>
+  <a class="next-act" href="#/maidan"><img src="img/front-szf-1942.webp" alt=""><span>Келесі перде</span><b>III · Майдан мен замандастар</b></a>
+</section>
+
+<!-- ════════════ ACT III ════════════ -->
+<section class="page" id="p-maidan" data-act="maidan" data-machine="front" data-label="МАЙДАН · 1942 · С.-З.Ф. ·" data-next="oralu">
+  <header class="act-h">
+    <div class="act-bg"><img src="img/front-szf-1942.webp" alt=""></div>
+    <div class="act-h-in">
+      <div class="act-t">
+        <p class="act-n">III перде</p>
+        <h2 class="act-title">Майдан мен замандастар</h2>
+        <p class="act-sub">1942 жылғы концерттік бригада · қазақ сахнасының алғашқы буыны</p>
+      </div>
+    </div>
+  </header>
+  <div class="article">
+    <aside class="toc"><p>Мазмұны</p><ol></ol></aside>
+    <div class="body">
+      <h3 id="1942" class="rv">1942: Солтүстік-батыс майданы</h3>
+      <p class="drop rv">Ұлы Отан соғысы жылдарында өнер ұжымдары майданға концерттік бригадалар жіберді. 1942 жылы Солтүстік-батыс майданында қазақ өнерпаздары 64 концерт қойды, олардың арасында Үрия Тұрдықұлова да болды<a class="fn" href="#src-1">1</a>. Елге оралғаннан кейін 1942 жылғы 4 қыркүйектегі №116 бұйрықпен 15 өнерпазға алғыс жарияланды<a class="fn" href="#src-1">1</a>.</p>
+      <figure class="fig full rv" data-lb><img src="img/front-szf-1942.webp" alt="Қазақстан әртістері майдангерлермен, 1942" loading="lazy"><figcaption><b>«Артисты Казахстана с фронтовиками-орденоносцами С.З.Ф.»</b> Фото М. Терешкин, 23.VII.1942. <span class="src">Фотодағы жазу бойынша<a class="fn" href="#src-4">4</a></span></figcaption></figure>
+      <p class="rv">Фотосуреттегі жазу оның түсірілген күнін нақты көрсетеді: 1942 жылғы 23 шілде. «С.З.Ф.» қысқартуы «Северо-Западный фронт», яғни Солтүстік-батыс майданы дегенді білдіреді. Бұл анықтамадағы мәліметті тәуелсіз дереккөз ретінде растайды.</p>
+      <div class="fig-pair rv">
+        <figure class="fig" data-lb><img src="img/front-1942.webp" alt="Майданда" loading="lazy"><figcaption><b>Майданда.</b> Нина Куклина, Зейнеп Розмұхамедова, Ү. Тұрдықұлова, Жамал Омарова. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+        <div class="callout"><p class="tag">Кейінгі куәлік</p><p>Әнші кейін Д. А. Қонаевқа жолдаған жеделхатына «уч. ВОВ», яғни Ұлы Отан соғысының қатысушысы деп қол қойған<a class="fn" href="#src-7">7</a>. Демек, майдандық сапар оның өз өмірбаянында маңызды орын алған.</p></div>
+      </div>
+
+      <h3 id="komsomol" class="rv">Халық алдында</h3>
+      <figure class="fig full rv" data-lb><img src="img/komsomol-lake.webp" alt="Комсомол көлінің құрылысшылары алдында" loading="lazy"><figcaption><b>Комсомол көлінің құрылысшылары алдында.</b> Сурет кино камерасымен түсірілген көп адам жиналған концертті көрсетеді. Жылы көрсетілмеген. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+      <p class="rv">Сахнадан тыс концерттер — құрылыстарда, кеңшарларда, далалық қостарда — кеңес кезеңіндегі әншінің өмірінің бір бөлігі болатын. Бұл дәстүр Үрия Тұрдықұлованың филармониядағы жылдарында да жалғасты (<a href="#/oralu">IV перде</a>).</p>
+
+      <h3 id="zamandas" class="rv">Замандастар</h3>
+      <p class="rv">Үрияның өмір жолы қазақ мәдениетінің негізін қалаған адамдармен тығыз байланысты. Төмендегі тізімде олардың әнші өміріндегі рөлі дереккөздерге сүйеніп көрсетілді.</p>
+      <div class="cast" id="cast"></div>
+      <figure class="fig wide rv" data-lb><img src="img/troupe-1930s.webp" alt="1930-жылдардағы труппа" loading="lazy"><figcaption><b>Қазақ сахнасының алғашқы буыны.</b> Шара Жиенқұлова, Құрманбек Жандарбеков, Күләш және Қанабек Байсейітовтер, Ү. Тұрдықұлова, Манарбек Ержанов, Е. Брусиловский. <span class="src">Фото қолтаңбасы бойынша</span></figcaption></figure>
+    </div>
+  </div>
+  <a class="next-act" href="#/oralu"><img src="img/certificate-1939-1975.webp" alt=""><span>Келесі перде</span><b>IV · Үнсіз жылдар</b></a>
+</section>
+
+<!-- ════════════ ACT IV ════════════ -->
+<section class="page" id="p-oralu" data-act="oralu" data-machine="electro" data-label="ОРАЛУ · 1953 · 1975 ·" data-next="muragat">
+  <header class="act-h">
+    <div class="act-bg"><img src="img/kamka-role.webp" alt=""></div>
+    <div class="act-h-in">
+      <div class="act-t">
+        <p class="act-n">IV перде</p>
+        <h2 class="act-title">Үнсіз жылдар</h2>
+        <p class="act-sub">1950 · Қарағанды · филармония · 1975 жылғы оралу</p>
+      </div>
+    </div>
+  </header>
+  <div class="article">
+    <aside class="toc"><p>Мазмұны</p><ol></ol></aside>
+    <div class="body">
+      <h3 id="y1950" class="rv">1950: атағынан айыру</h3>
+      <p class="drop rv">1950 жылы Үрия Тұрдықұлова Қазақ ССР-інің халық әртісі атағынан айырылып, Абай атындағы Опера және балет театрынан шығарылады<a class="fn" href="#src-1">1</a>. Бұл кезде оның жасы 40-та еді, ал шығармашылық тәжірибесі ең толысқан шағы болатын.</p>
+      <p class="rv">Қолдағы материалдарда бұл шешімнің себебі көрсетілмеген. Тарихи контекстке қарасақ, 1940-жылдардың соңы мен 1950-жылдардың басы Қазақстанда идеологиялық науқандар күшейген кезең болды. Мәдениет пен ғылым қайраткерлері «ұлтшылдық» деген айыппен сынға ұшырап, қызметінен босатылды. Үрияның тағдыры осы ахуалмен байланысты болуы мүмкін, бірақ бұл — құжатпен расталмаған болжам. Себебін анықтау үшін театр мен Мәдениет министрлігінің 1950 жылғы бұйрықтарын іздеу қажет.</p>
+      <blockquote class="pull red rv"><p>Атақ қайтарылғанға дейін 25 жыл өтті.</p><cite>1950 → 1975</cite></blockquote>
+
+      <h3 id="qaragandy" class="rv">Қарағанды · 1950–1953</h3>
+      <p class="rv">1950–1953 жылдары ол Қарағанды облыстық драма театрының әртісі және облыстық филармонияның солисі болды<a class="fn" href="#src-1">1</a>. Осы кезеңнен Қарағанды облыстық филармониясының «Репертуарлық паспорты» сақталған. Құжат оның атағынан айырылғаннан кейін де кәсіби сахнада жұмысын жалғастырғанын көрсетеді<a class="fn" href="#src-6">6</a>.</p>
+      <figure class="fig wide doc rv" data-lb><img src="img/repertoire-passport.webp" alt="Репертуарлық паспорт" loading="lazy"><figcaption><b>«Репертуарный паспорт» артиста Турдукуловой Урии.</b> Қарағанды облыстық филармониясы. <span class="src">Drive қоры</span></figcaption></figure>
+
+      <h3 id="filarmonia" class="rv">Жамбыл атындағы филармония · 1953–1972</h3>
+      <p class="rv">1953 жылы филолог, кейін Мәдениет министрі және Сыртқы істер министрі болған Мүсілім Базарбаевтың шақыруымен ол Алматыға оралады. 1953–1972 жылдары Жамбыл атындағы филармонияның солисі, вокалисі болып қызмет етеді<a class="fn" href="#src-1">1</a>.</p>
+      <div class="fig-pair rv">
+        <figure class="fig doc" data-lb><img src="img/letter-shepherds.webp" alt="Шопандардың алғыс хаты" loading="lazy"><figcaption><b>Алғыс хат.</b> Аягөз ауданы Қарақол кеңшарының шопандары мен ұжымынан филармония ұжымына. <span class="src">Drive қоры<a class="fn" href="#src-8">8</a></span></figcaption></figure>
+        <div class="callout"><p class="tag">Құжат не айтады</p><p>Қазақ тілінде қолмен жазылған хатта Аягөз ауданындағы Қарақол кеңшарының шопандары Үрия Тұрдықұлова басқарған Жамбыл атындағы филармония ұжымына концерт үшін алғыс айтады. Хатта концерт бағдарламасы мен орындаушылар аталады.</p><p>Бұл хат филармония жылдарындағы ауылдық гастрольдердің нақты дәлелі. Әнші алыс жайылымдардағы тыңдармандарға дейін барған.</p></div>
+      </div>
+      <p class="rv">1972 жылғы 1 қазанда әнші құрметті демалысқа шығады<a class="fn" href="#src-1">1</a>.</p>
+
+      <h3 id="y1975" class="rv">1975: атақтың қайтарылуы</h3>
+      <p class="rv">Мүсілім Базарбаевтың үлесімен 1975 жылы әншіге Қазақ ССР-інің халық әртісі атағы қайтарылды<a class="fn" href="#src-1">1</a>. Мұрағатта осыны растайтын құжат бар. Қазақ ССР Жоғарғы Кеңесі Президиумының куәлігінде атақтың 1939 жылғы 16 наурыздағы жарлықпен берілгені жазылған, ал куәлік 1975 жылғы 5 тамызда қайта берілген. Құжатқа С. Ниязбеков қол қойған<a class="fn" href="#src-3">3</a>.</p>
+      <figure class="fig full doc rv" data-lb><img src="img/certificate-1939-1975.webp" alt="Халық әртісі куәлігі" loading="lazy"><figcaption><b>Қазақ ССР-інің халық әртісі куәлігі.</b> Жарлық 16.03.1939, қайта берілген 05.08.1975. <span class="src">Ф.90. Оп.5. Д.6445. Л.52<a class="fn" href="#src-3">3</a></span></figcaption></figure>
+      <div class="docstudy rv">
+        <div><p class="tag">Жеделхат</p><p>Сақталған тағы бір құжат — Қазақстан КП ОК-нің бірінші хатшысы Д. А. Қонаевқа туған күнімен құттықтау жеделхатының куәландырылған көшірмесі. Жіберуші: «народной артистки Каз ССР, уч. ВОВ, персональной пенсионерки Урии Турдукуловой»<a class="fn" href="#src-7">7</a>.</p></div>
+        <div><p class="tag">Датасын анықтау</p><p>Жеделхатта «12/1» деп жазылған. Д. А. Қонаевтың туған күні 12 қаңтарда. Әнші өзін халық әртісі деп атайды, демек жеделхат атақ қайтарылғаннан кейін, яғни 1976 жылдан бастап Қонаев бірінші хатшы болған 1986 жылға дейін жіберілген.</p></div>
+      </div>
+      <figure class="fig wide doc rv" data-lb><img src="img/telegram-kunaev.webp" alt="Д. А. Қонаевқа жеделхат" loading="lazy"><figcaption><b>Д. А. Қонаевқа жеделхаттың көшірмесі.</b> Алматы. <span class="src">Drive қоры<a class="fn" href="#src-7">7</a></span></figcaption></figure>
+
+      <h3 id="otbasy" class="rv">Отбасы</h3>
+      <div class="fig-trio rv">
+        <figure class="fig" data-lb><img src="img/borovoe.webp" alt="Бурабай" loading="lazy"><figcaption><b>Бурабай (Боровое).</b> Ақ көйлекте, кеудесінде наградалары. <span class="src">Отбасы мұрағаты</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/family-001.webp" alt="Отбасылық фото" loading="lazy"><figcaption><b>Отбасылық фото.</b> <span class="src">Отбасы мұрағаты</span></figcaption></figure>
+        <figure class="fig" data-lb><img src="img/grandson-nurlan.webp" alt="Немересі Нұрлан" loading="lazy"><figcaption><b>Немересі Нұрлан.</b> <span class="src">Отбасы мұрағаты</span></figcaption></figure>
+      </div>
+      <figure class="fig wide rv" data-lb><img src="img/semero-smelyh.webp" alt="«Семеро смелых»" loading="lazy"><figcaption><b>«Семеро смелых».</b> Кейін боялған отбасылық фотосурет. <span class="src">Отбасы мұрағаты</span></figcaption></figure>
+
+      <h3 id="songy" class="rv">Соңғы жылдар және өшірілген жазбалар</h3>
+      <p class="rv">Үрия Тұрдықұлова 1992 жылы Алматыда дүниеден өтті<a class="fn" href="#src-1">1</a>. Отбасының айтуынша, бұл 6 тамызда болған<a class="fn" href="#src-2">2</a>. Жаназасына Бибігүл Төлегенова мен Нұрғали Нүсіпжанов қатысты<a class="fn" href="#src-1">1</a>.</p>
+      <div class="callout warn rv"><p class="tag">Ресми емес дерек</p><p>Анықтамада ресми емес дерек ретінде мынадай мәлімет келтірілген. Радионың алтын қорында әншінің шамамен 200 жазбасы болған, бірақ олар өшіріліп жіберілген. Нұрғали Нүсіпжанов Қазанда радиодан оның даусын естіп, 3–4 әнін алып келген<a class="fn" href="#src-1">1</a>. Бұл мәліметті радио қорының құжаттарымен тексеру қажет.</p></div>
+
+      <h3 id="mura" class="rv">Мұра және ұсыныстар</h3>
+      <p class="rv">Зерттеу авторлары материалдарды журналист Айдар Жоранов мұрағатынан алды<a class="fn" href="#src-1">1</a>. Олар әншінің есімін ұлықтау бойынша мынадай ұсыныстар жасайды:</p>
+      <ol class="props rv">
+        <li><b>Тарихи тұлғалар қатарына енгізу.</b> Үрия Тұрдықұлованы қазақ мәдениетінің тарихи тұлғаларының ресми тізіміне қосу.</li>
+        <li><b>Республикалық байқау.</b> Түркістан облысында оның атындағы республикалық опера әншілерінің байқауын өткізу.</li>
+        <li><b>Мәдениет үйіне есімін беру.</b> Сарыағаш аудандық мәдениет үйіне әншінің есімін беру.</li>
+      </ol>
+    </div>
+  </div>
+  <a class="next-act" href="#/muragat"><img src="img/afisha-1941.webp" alt=""><span>Келесі перде</span><b>V · Мұрағат</b></a>
+</section>
+
+<!-- ════════════ ACT V ════════════ -->
+<section class="page" id="p-muragat" data-act="muragat" data-machine="studio" data-label="МҰРАҒАТ · АЛТЫН ҚОР ·" data-next="home">
+  <header class="act-h">
+    <div class="act-bg"><img src="img/afisha-1941.webp" alt=""></div>
+    <div class="act-h-in">
+      <div class="act-t">
+        <p class="act-n">V перде</p>
+        <h2 class="act-title">Мұрағат</h2>
+        <p class="act-sub">Бейнежазбалар, дыбыс, суреттер, құжаттар және дереккөздер</p>
+      </div>
+    </div>
+  </header>
+  <div class="article wide-body">
+    <aside class="toc"><p>Мазмұны</p><ol></ol></aside>
+    <div class="body">
+      <p class="note top rv">Бейне мен дыбыс Google Drive арқылы ойнатылады. Олар сайттың GitHub-тағы жарияланған нұсқасында жұмыс істейді.</p>
+      <h3 id="beine" class="rv">Бейнежазбалар</h3>
+      <div class="screens" id="videos"></div>
+      <h3 id="dybys" class="rv">Дыбыс жазбалары</h3>
+      <div class="radio-wrap rv" id="audios"></div>
+      <h3 id="suret" class="rv">Фотосуреттер мен құжаттар</h3>
+      <div class="chips" id="chips"></div>
+      <div class="gallery" id="gallery"></div>
+      <button class="btn ghost more" id="more">Тағы көрсету</button>
+      <h3 id="shifr" class="rv">Мұрағаттық шифрлар</h3>
+      <p class="rv">Drive қорындағы құжат көшірмелерінің атауларында мұрағат шифрлары (қор, тізбе, іс, парақ) сақталған. Төмендегі кесте сол атаулар бойынша жасалды.</p>
+      <div class="table-wrap rv"><table class="rep" id="fonds"><thead><tr><th>Қор</th><th>Істер</th><th>Парақ саны</th></tr></thead><tbody></tbody></table></div>
+      <h3 id="derek" class="rv">Дереккөздер</h3>
+      <ol class="sources rv" id="sources"></ol>
+      <h3 id="adis" class="rv">Әдістеме туралы</h3>
+      <p class="rv">Әр мәлімет кемінде бір дереккөзге сілтеме жасалып берілді. Дереккөздер бір-біріне қайшы келген жағдайда барлық нұсқалар көрсетілді (<a href="#/omir#dau">I перде</a>). Фотосуреттердің сипаттамасы түпнұсқадағы жазуға немесе мұрағаттағы файл атауына негізделді. Болжамдар мәтінде «болуы мүмкін», «ықтимал» деген сөздермен белгіленді.</p>
+      <div class="credits rv">
+        <p class="tag">Жоба туралы</p>
+        <p>Зерттеу: <b>Әлім Көркем</b>, оқушы.<br>Ғылыми жетекшісі: <b>Айсұлу Қарабаева</b>, тарих пәнінің мұғалімі.<br>Материалдар журналист <b>Айдар Жоранов</b> мұрағатынан алынды.</p>
+        <button class="btn ghost" id="replay">Кіріспені қайта көру</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- lightbox -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Сурет" hidden>
+  <button class="lb-x" aria-label="Жабу">×</button>
+  <button class="lb-p" aria-label="Алдыңғы">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-n" aria-label="Келесі">›</button>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="js/deck.js"></script>
+<script src="js/cinema.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
