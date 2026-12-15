@@ -144,8 +144,11 @@ function blurSplit(el){if(!el||el.dataset.bs)return;el.dataset.bs=1;const txt=el
     [...w].forEach(c=>{const s=document.createElement('span');s.className='bch';s.textContent=c;s.style.setProperty('--d',(ord[i++]*.045).toFixed(3)+'s');b.appendChild(s)});el.appendChild(b)});fitWords(el)}
 /* a title wraps only between whole words; if its longest word is wider than the column, the font shrinks until it fits */
 function fitWords(el){if(!el)return;el.style.fontSize='';const ws=el.querySelectorAll('.bw');if(!ws.length)return;const W=el.clientWidth;if(!W)return;
-  let m=0;ws.forEach(w=>{m=Math.max(m,w.getBoundingClientRect().width)});if(m>W){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*W/m*.97)+'px'}}
-addEventListener('resize',()=>{document.querySelectorAll('.act-title[data-bs],.tc-t').forEach(fitWords)});document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.act-title[data-bs]').forEach(fitWords));
+  let m=0;ws.forEach(w=>{m=Math.max(m,w.offsetWidth)});if(m>W){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*W/m*.97)+'px'}paintGold(el)}
+/* each letter carries its own slice of the title's gold, so the gradient reads as one across the word */
+function paintGold(el){const W=el.offsetWidth;if(!W)return;el.style.setProperty('--tw',W+'px');
+  el.querySelectorAll('.ch,.bch').forEach(s=>{let x=0,n=s;while(n&&n!==el){x+=n.offsetLeft;n=n.offsetParent}s.style.setProperty('--ox',x+'px')})}
+addEventListener('resize',()=>{document.querySelectorAll('.act-title[data-bs],.tc-t').forEach(fitWords)});document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.act-title[data-bs],.tc-t').forEach(fitWords));
 /* every title is split at once, so a page never shows its title as plain text before the reveal;
    the reveal waits for the title's own font (at most 1.2 s), sizes the words, then starts */
 document.querySelectorAll('.act-title').forEach(blurSplit);

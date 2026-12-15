@@ -198,3 +198,18 @@ body.reel-on #deck{display:none}
 .act-title,.tc-t{word-break:normal;overflow-wrap:normal;hyphens:none}
 .act-title .bw,.tc-t .bw{display:inline-block;white-space:nowrap}
 .act-title .bch{background:linear-gradient(100deg,#fff8e6,#e9d6a6 40%,#fff 55%,#cdb37a);-webkit-background-clip:text;background-clip:text}
+
+/* titles paint their gold only on the letters themselves: the parent no longer clips the same text a second time,
+   which in Chrome drew each moving letter twice (one still, one moving) during page changes */
+@property --sh{syntax:'<number>';inherits:true;initial-value:0}
+.act-title[data-bs],.tc-t{position:relative;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:transparent}
+.act-title .bch,.tc-t .ch{background-image:linear-gradient(100deg,#fff8e6,#e9d6a6 40%,#fff 55%,#cdb37a)!important;
+  background-size:var(--tw,100%) 100%!important;background-position:calc(-1*var(--ox,0px)) 0!important;
+  -webkit-background-clip:text!important;background-clip:text!important;background-repeat:no-repeat!important;color:transparent;backface-visibility:hidden}
+.tc-t{perspective:none}
+.tc-t .ch{background-image:linear-gradient(100deg,#fff6dc 0,#e7c97f 30%,#fffdf6 46%,#b88a2e 62%,#f2d58a 100%)!important;
+  background-size:calc(var(--tw,100px)*2.2) 100%!important;background-position:calc(var(--sh)*var(--tw,100px)*-1.2 - var(--ox,0px)) 0!important;
+  transform:translate3d(0,.5em,0) scale(.94)}
+#tcard.on .tc-t{animation:sheen2 1.6s ease .2s both}
+@keyframes sheen2{from{--sh:1}to{--sh:0}}
+#tcard.out .tc-t .ch{transform:translate3d(0,-.3em,0) scale(1.04)}

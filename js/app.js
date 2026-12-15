@@ -338,7 +338,7 @@ function runIntro(withSound){if(started)return;started=true;if(withSound){Snd.in
 $('#iGo').addEventListener('click',()=>runIntro(true));
 $('#iSkip').addEventListener('click',()=>{started=true;finish()});
 at(5000,()=>runIntro(false));
-$('#replay').addEventListener('click',()=>{started=false;timers.forEach(clearTimeout);timers=[];intro.className='';intro.classList.remove('gone');document.body.classList.add('intro-on');document.body.classList.remove('ready');$$('.i-lines p').forEach(p=>p.classList.remove('on'));scrollTo(0,0);setTimeout(()=>runIntro(true),50)});
+$('#replay').addEventListener('click',()=>{started=false;finished=false;timers.forEach(clearTimeout);timers=[];Snd.openStop();intro.style.display='';intro.setAttribute('aria-hidden','false');$$('.i-montage img').forEach(q=>q.classList.remove('on'));{const v=$('.i-film');if(v){v.pause();try{v.currentTime=0}catch(e){}}}window.__filmOn=false;intro.className='';intro.classList.remove('gone');document.body.classList.add('intro-on');document.body.classList.remove('ready');$$('.i-lines p').forEach(p=>p.classList.remove('on'));scrollTo(0,0);setTimeout(()=>runIntro(true),50)});
 
 route();
 })();
